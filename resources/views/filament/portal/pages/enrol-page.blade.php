@@ -62,7 +62,7 @@
                         @foreach ($profiles as $profile)
                             <label @class([
                                 'flex items-center gap-3 rounded-lg border px-4 py-2.5 cursor-pointer transition-colors',
-                                'border-primary-500 bg-primary-50 dark:bg-primary-950' => $this->profile_id == $profile['id'],
+                                'border-primary-500 bg-primary-50 dark:bg-primary-900' => $this->profile_id == $profile['id'],
                                 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800' => $this->profile_id != $profile['id'],
                             ])>
                                 <input type="radio" wire:model.live="profile_id" value="{{ $profile['id'] }}" class="text-primary-600 focus:ring-primary-500" />

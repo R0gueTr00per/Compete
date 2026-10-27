@@ -499,12 +499,14 @@
 
                 {{-- Inline scoring panel --}}
                 @if ($selected)
-                    <livewire:org-admin.scoring-panel
-                        :division-id="$this->division_id"
-                        :competition-id="$this->competition_id"
-                        :key="'panel-' . $this->division_id"
-                        lazy
-                    />
+                    <div class="pb-safe">
+                        <livewire:org-admin.scoring-panel
+                            :division-id="$this->division_id"
+                            :competition-id="$this->competition_id"
+                            :key="'panel-' . $this->division_id"
+                            lazy
+                        />
+                    </div>
                 @endif
                 </div>{{-- outer ring wrapper --}}
             @endforeach

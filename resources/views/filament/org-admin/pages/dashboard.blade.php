@@ -487,12 +487,12 @@
                             </div>
                             <ul class="space-y-1">
                                 @foreach ($visibleTasks as $task)
-                                    <li class="flex items-start gap-2" wire:key="dash-task-{{ $task->id }}">
+                                    <li class="flex items-center gap-2" wire:key="dash-task-{{ $task->id }}">
                                         <button
                                             wire:click="markTaskComplete({{ $task->id }})"
                                             wire:loading.attr="disabled"
                                             wire:target="markTaskComplete({{ $task->id }})"
-                                            class="mt-0.5 flex-shrink-0 w-5 h-5 rounded border-2 border-gray-300 dark:border-gray-500 hover:border-success-500 dark:hover:border-success-400 transition-colors flex items-center justify-center disabled:opacity-50"
+                                            class="flex-shrink-0 w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-500 hover:border-success-500 dark:hover:border-success-400 transition-colors flex items-center justify-center disabled:opacity-50"
                                             title="Mark complete"
                                         >
                                             <svg wire:loading wire:target="markTaskComplete({{ $task->id }})" class="w-3 h-3 animate-spin text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
@@ -524,18 +524,18 @@
                         class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
                         style="display: none;"
                     >
-                        <div class="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full space-y-4">
+                        <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl p-6 max-w-sm w-full space-y-4 border border-gray-200 dark:border-gray-700">
                             <div class="flex items-center justify-between">
-                                <h3 class="text-sm font-semibold text-gray-900">Public Schedule &amp; Results</h3>
-                                <button type="button" x-on:click="qrOpen = false" class="text-gray-400 hover:text-gray-600 -mr-1 p-1">
+                                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">Public Schedule &amp; Results</h3>
+                                <button type="button" x-on:click="qrOpen = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 -mr-1 p-1">
                                     <x-heroicon-o-x-mark class="w-5 h-5" />
                                 </button>
                             </div>
                             <div x-ref="qrcode" class="flex justify-center">
                                 <x-qr-code :value="$qrUrl" :size="220" />
                             </div>
-                            <div class="rounded-lg bg-gray-100 border border-gray-200 px-3 py-2 text-center">
-                                <a href="{{ $qrUrl }}" target="_blank" style="color: #2563eb; font-size: 0.875rem; word-break: break-all;" class="hover:underline">
+                            <div class="rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-2 text-center">
+                                <a href="{{ $qrUrl }}" target="_blank" class="text-sm text-primary-600 dark:text-primary-400 hover:underline" style="word-break: break-all;">
                                     {{ $qrUrl }}
                                 </a>
                             </div>
@@ -543,7 +543,7 @@
                                 <button
                                     type="button"
                                     x-on:click="copyQr()"
-                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition"
                                 >
                                     <svg x-show="!copied" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-4 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />

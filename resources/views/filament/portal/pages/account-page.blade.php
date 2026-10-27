@@ -15,7 +15,7 @@
         @php
             $draftComps = $draftCart->enrolments->map(fn($e) => $e->competition?->name)->filter()->unique()->implode(', ');
         @endphp
-        <x-filament::section class="mb-6 border border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-950">
+        <x-filament::section class="mb-6 border border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900">
             <div class="flex items-center justify-between gap-4">
                 <div>
                     <p class="font-semibold text-sm text-primary-800 dark:text-primary-200">Incomplete registration</p>

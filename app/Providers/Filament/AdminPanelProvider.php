@@ -73,6 +73,10 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 'panels::head.end',
                 fn () => new \Illuminate\Support\HtmlString(
+                    '<meta name="apple-mobile-web-app-capable" content="yes">' .
+                    '<meta name="apple-mobile-web-app-status-bar-style" content="default">' .
+                    '<meta name="apple-mobile-web-app-title" content="' . e(config('app.name')) . '">' .
+                    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' .
                     '<link rel="stylesheet" href="' . \Illuminate\Support\Facades\Vite::asset('resources/css/filament-app.css') . '">' .
                     '<style>
                     /* =====================================================
@@ -112,7 +116,7 @@ class AdminPanelProvider extends PanelProvider
                     @media (min-width: 1024px) { .lg\:table-cell { display: table-cell; } }
 
                     /* Topbar */
-                    .fi-topbar { background-color: var(--app-topbar) !important; position: relative; box-shadow: 0 1px 4px rgba(0,0,0,0.25) !important; color: rgba(255,255,255,0.85) !important; }
+                    .fi-topbar { background-color: var(--app-topbar) !important; position: relative; box-shadow: 0 1px 4px rgba(0,0,0,0.25) !important; color: rgba(255,255,255,0.85) !important; padding-top: env(safe-area-inset-top); }
                     .fi-topbar nav { background-color: var(--app-topbar) !important; }
                     .fi-topbar::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--app-accent); }
                     .fi-topbar * { color: rgba(255,255,255,0.85) !important; }

@@ -2,7 +2,7 @@
     @if ($insight)
         {{-- Metadata bar --}}
         <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-950/40 px-3 py-1 text-xs font-medium text-primary-700 dark:text-primary-300">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 px-3 py-1 text-xs font-medium text-primary-700 dark:text-primary-300">
                 <x-heroicon-o-sparkles class="w-3.5 h-3.5" />
                 AI Insights
             </span>
@@ -61,7 +61,7 @@
             <div class="flex flex-col items-center justify-center py-16 text-center gap-5">
                 <div class="relative">
                     <div class="absolute inset-0 rounded-full bg-primary-100 dark:bg-primary-900/30 blur-xl scale-150 opacity-60"></div>
-                    <div class="relative rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-100 dark:border-primary-800 p-4">
+                    <div class="relative rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-100 dark:border-primary-800 p-4">
                         <x-heroicon-o-sparkles class="w-10 h-10 text-primary-400 dark:text-primary-500" />
                     </div>
                 </div>
