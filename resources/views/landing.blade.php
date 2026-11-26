@@ -32,9 +32,8 @@
         :root {
             --navy:       #0f172a;
             --navy-light: #1e293b;
-            --indigo:     #6366f1;
-            --indigo-lt:  #818cf8;
-            --purple:     #a855f7;
+            --accent:     #e07828;
+            --accent-lt:  #f29a55;
             --white:      #ffffff;
             --gray:       #94a3b8;
             --gray-lt:    #cbd5e1;
@@ -56,35 +55,34 @@
             background: rgba(15,23,42,0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(99,102,241,0.15);
+            border-bottom: 1px solid rgba(148,163,184,0.15);
             padding: 1rem 2rem;
         }
         .nav-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
         .nav-logo {
             font-size:1.5rem; font-weight:900; letter-spacing:-.5px; text-decoration:none;
-            background: linear-gradient(135deg, var(--indigo-lt), var(--purple));
-            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            color: var(--accent-lt);
         }
         .nav-right { display:flex; align-items:center; gap:1rem; }
         .badge-beta {
-            background: linear-gradient(135deg,rgba(99,102,241,.22),rgba(168,85,247,.22));
-            border: 1px solid rgba(99,102,241,.4);
-            color: var(--indigo-lt);
+            background: rgba(224,120,40,.14);
+            border: 1px solid rgba(224,120,40,.4);
+            color: var(--accent-lt);
             font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
             padding:.25rem .75rem; border-radius:9999px;
         }
         .btn-nav {
-            background:var(--indigo); color:white; font-weight:600; font-size:.875rem;
+            background:var(--accent); color:var(--navy); font-weight:600; font-size:.875rem;
             padding:.5rem 1.25rem; border-radius:8px; text-decoration:none;
             transition:background .2s, transform .1s;
         }
-        .btn-nav:hover { background:var(--indigo-lt); transform:translateY(-1px); }
+        .btn-nav:hover { background:var(--accent-lt); transform:translateY(-1px); }
 
         /* ── MOBILE NAV ── */
         .nav-hamburger { display:none; background:none; border:none; cursor:pointer; padding:.25rem; color:var(--gray-lt); }
         .mobile-menu {
             display:none; flex-direction:column; gap:.5rem;
-            padding:1rem 2rem 1.25rem; border-top:1px solid rgba(99,102,241,.12);
+            padding:1rem 2rem 1.25rem; border-top:1px solid rgba(148,163,184,.12);
             background:rgba(15,23,42,.97);
         }
         .mobile-menu.open { display:flex; }
@@ -96,41 +94,38 @@
         }
         .nav-links { display:flex; align-items:center; gap:1.25rem; }
         .nav-links a { color:var(--gray); font-size:.875rem; text-decoration:none; transition:color .15s; }
-        .nav-links a:hover { color:var(--indigo-lt); }
+        .nav-links a:hover { color:var(--accent-lt); }
 
         /* ── HERO ── */
         .hero {
             position:relative; overflow:hidden;
             padding: 6rem 2rem 5rem; text-align:center;
-            background:
-                radial-gradient(ellipse at 50% -10%, rgba(99,102,241,.25) 0%, transparent 65%),
-                radial-gradient(ellipse at 85% 55%, rgba(168,85,247,.12) 0%, transparent 55%),
-                var(--navy);
+            background: var(--navy);
         }
         .hero::before {
             content:''; position:absolute; inset:0; pointer-events:none;
             background-image:
-                linear-gradient(rgba(99,102,241,.06) 1px, transparent 1px),
-                linear-gradient(90deg,rgba(99,102,241,.06) 1px, transparent 1px);
+                linear-gradient(rgba(148,163,184,.06) 1px, transparent 1px),
+                linear-gradient(90deg,rgba(148,163,184,.06) 1px, transparent 1px);
             background-size: 60px 60px;
         }
         .hero-inner { position:relative; max-width:820px; margin:0 auto; }
 
         .hero-eyebrow {
             display:inline-flex; align-items:center; gap:.5rem;
-            background: linear-gradient(135deg,rgba(99,102,241,.18),rgba(168,85,247,.18));
-            border:1px solid rgba(99,102,241,.3); border-radius:9999px;
+            background: rgba(224,120,40,.14);
+            border:1px solid rgba(224,120,40,.3); border-radius:9999px;
             padding:.4rem 1.1rem; font-size:.78rem; font-weight:600;
-            color:var(--indigo-lt); letter-spacing:.04em; margin-bottom:2rem;
+            color:var(--accent-lt); letter-spacing:.04em; margin-bottom:2rem;
         }
         .hero-eyebrow::before {
-            content:''; width:8px; height:8px; border-radius:50%; background:var(--indigo);
+            content:''; width:8px; height:8px; border-radius:50%; background:var(--accent);
             animation: blink 2s infinite;
         }
         @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
 
         h1 { font-size:clamp(2.4rem,6vw,4rem); font-weight:900; letter-spacing:-.03em; line-height:1.1; margin-bottom:1.5rem; }
-        .grad { background:linear-gradient(135deg,var(--indigo-lt),var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .grad { color:var(--accent-lt); }
 
         .hero-sub { font-size:1.1rem; color:var(--gray); max-width:600px; margin:0 auto 2.5rem; line-height:1.75; }
 
@@ -138,66 +133,66 @@
 
         .btn-primary {
             display:inline-flex; align-items:center; gap:.5rem;
-            background:linear-gradient(135deg,var(--indigo),var(--purple));
-            color:white; font-weight:700; font-size:1rem;
+            background:var(--accent);
+            color:var(--navy); font-weight:700; font-size:1rem;
             padding:.875rem 2rem; border-radius:10px; text-decoration:none;
-            box-shadow:0 4px 24px rgba(99,102,241,.35);
+            box-shadow:0 4px 24px rgba(224,120,40,.35);
             transition:opacity .2s, transform .15s, box-shadow .2s;
         }
-        .btn-primary:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 8px 32px rgba(99,102,241,.5); }
+        .btn-primary:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 8px 32px rgba(224,120,40,.5); }
 
         .btn-secondary {
             display:inline-flex; align-items:center; gap:.5rem;
-            background:transparent; border:1.5px solid rgba(99,102,241,.4);
-            color:var(--indigo-lt); font-weight:600; font-size:1rem;
+            background:transparent; border:1.5px solid rgba(224,120,40,.4);
+            color:var(--accent-lt); font-weight:600; font-size:1rem;
             padding:.875rem 2rem; border-radius:10px; text-decoration:none;
             transition:border-color .2s, background .2s, transform .15s;
         }
-        .btn-secondary:hover { border-color:var(--indigo); background:rgba(99,102,241,.08); transform:translateY(-2px); }
+        .btn-secondary:hover { border-color:var(--accent); background:rgba(148,163,184,.08); transform:translateY(-2px); }
 
         /* ── ORG SEARCH ── */
         .org-search-wrap {
             max-width:520px; margin:0 auto;
-            background:rgba(30,41,59,.7); border:1px solid rgba(99,102,241,.25);
+            background:rgba(30,41,59,.7); border:1px solid rgba(148,163,184,.25);
             border-radius:16px; padding:1.5rem;
         }
         .org-search-label { font-size:.8rem; font-weight:600; color:var(--gray-lt); letter-spacing:.04em; margin-bottom:.75rem; }
         .search-row { display:flex; gap:.5rem; }
         .search-row input {
             flex:1; padding:.7rem 1rem; border-radius:8px;
-            border:1px solid rgba(99,102,241,.3); background:rgba(15,23,42,.8);
+            border:1px solid rgba(224,120,40,.3); background:rgba(15,23,42,.8);
             color:white; font-size:.95rem; outline:none;
             transition:border-color .2s;
             font-family:inherit;
         }
         .search-row input::placeholder { color:var(--gray); }
-        .search-row input:focus { border-color:var(--indigo); }
+        .search-row input:focus { border-color:var(--accent); }
         .search-row button {
-            padding:.7rem 1.25rem; background:var(--indigo); color:white;
+            padding:.7rem 1.25rem; background:var(--accent); color:var(--navy);
             border:none; border-radius:8px; font-size:.9rem; font-weight:600;
             cursor:pointer; font-family:inherit; white-space:nowrap;
             transition:background .2s;
         }
-        .search-row button:hover { background:var(--indigo-lt); }
+        .search-row button:hover { background:var(--accent-lt); }
 
         .org-results { margin-top:1rem; display:flex; flex-direction:column; gap:.5rem; }
         .org-card {
-            background:rgba(15,23,42,.6); border:1px solid rgba(99,102,241,.2);
+            background:rgba(15,23,42,.6); border:1px solid rgba(148,163,184,.2);
             border-radius:10px; padding:1rem 1.25rem;
             display:flex; align-items:center; justify-content:space-between;
             text-decoration:none; color:inherit;
             transition:border-color .2s, background .2s;
         }
-        .org-card:hover { border-color:rgba(99,102,241,.5); background:rgba(99,102,241,.08); }
+        .org-card:hover { border-color:rgba(224,120,40,.5); background:rgba(148,163,184,.08); }
         .org-name { font-size:1rem; font-weight:600; color:white; }
         .org-url  { font-size:.8rem; color:var(--gray); margin-top:.15rem; }
-        .org-arrow { color:var(--indigo-lt); flex-shrink:0; }
+        .org-arrow { color:var(--accent-lt); flex-shrink:0; }
         .no-results { text-align:center; color:var(--gray); padding:1.25rem 0; font-size:.9rem; }
 
         /* ── FEATURES ── */
         .features { padding:6rem 2rem; background:var(--navy-light); }
         .section-head { text-align:center; max-width:640px; margin:0 auto 4rem; }
-        .label { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--indigo); margin-bottom:.75rem; }
+        .label { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:.75rem; }
         h2 { font-size:clamp(1.75rem,4vw,2.5rem); font-weight:800; letter-spacing:-.02em; line-height:1.2; margin-bottom:1rem; }
         .sub { color:var(--gray); font-size:1rem; line-height:1.7; }
 
@@ -209,31 +204,26 @@
         @media(max-width:560px){ .grid-features{grid-template-columns:1fr;} }
 
         .card {
-            background:rgba(15,23,42,.6); border:1px solid rgba(99,102,241,.15);
+            background:rgba(15,23,42,.6); border:1px solid rgba(148,163,184,.15);
             border-radius:16px; padding:2rem; position:relative; overflow:hidden;
             transition:border-color .2s, transform .2s, box-shadow .2s;
         }
-        .card::before {
-            content:''; position:absolute; inset:0; pointer-events:none;
-            background:radial-gradient(circle at 30% 20%,rgba(99,102,241,.06) 0%,transparent 60%);
-        }
-        .card:hover { border-color:rgba(99,102,241,.4); transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.3); }
+        .card:hover { border-color:rgba(224,120,40,.4); transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.3); }
         .card.ai {
-            border-color:rgba(168,85,247,.3);
-            background:linear-gradient(135deg,rgba(99,102,241,.07),rgba(168,85,247,.07));
+            border-color:rgba(224,120,40,.3);
+            background:rgba(224,120,40,.06);
         }
-        .card.ai::before { background:radial-gradient(circle at 30% 20%,rgba(168,85,247,.08) 0%,transparent 60%); }
-        .card.ai:hover { border-color:rgba(168,85,247,.6); }
+        .card.ai:hover { border-color:rgba(224,120,40,.6); }
 
         .icon-wrap {
             width:52px; height:52px; border-radius:12px;
-            background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(168,85,247,.2));
-            border:1px solid rgba(99,102,241,.3);
+            background:rgba(224,120,40,.14);
+            border:1px solid rgba(224,120,40,.3);
             display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;
         }
         .card.ai .icon-wrap {
-            background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(236,72,153,.15));
-            border-color:rgba(168,85,247,.4);
+            background:rgba(224,120,40,.14);
+            border-color:rgba(224,120,40,.4);
         }
         .icon-wrap svg { width:24px; height:24px; }
         .card h3 { font-size:1.05rem; font-weight:700; margin-bottom:.5rem; color:white; }
@@ -241,8 +231,8 @@
 
         .ai-pill {
             display:inline-flex; align-items:center;
-            background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(236,72,153,.2));
-            border:1px solid rgba(168,85,247,.35); color:#c084fc;
+            background:rgba(224,120,40,.14);
+            border:1px solid rgba(224,120,40,.35); color:#f29a55;
             font-size:.6rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
             padding:.2rem .55rem; border-radius:9999px; margin-left:.45rem; vertical-align:middle;
         }
@@ -250,7 +240,7 @@
         /* ── CARD EXAMPLES ── */
         .card-example {
             margin-top:1.1rem; padding:.7rem .85rem;
-            background:rgba(0,0,0,.28); border:1px solid rgba(99,102,241,.1);
+            background:rgba(0,0,0,.28); border:1px solid rgba(148,163,184,.1);
             border-radius:10px; font-size:.71rem; line-height:1.65; color:var(--gray);
         }
         .ex-label {
@@ -270,9 +260,9 @@
         .ex-green  { background:rgba(34,197,94,.12); color:#86efac; border-color:rgba(34,197,94,.25); }
         .ex-amber  { background:rgba(251,191,36,.1); color:#fde68a; border-color:rgba(251,191,36,.25); }
         .ex-blue   { background:rgba(96,165,250,.12); color:#93c5fd; border-color:rgba(96,165,250,.25); }
-        .ex-indigo { background:rgba(99,102,241,.18); color:var(--indigo-lt); border-color:rgba(99,102,241,.3); }
+        .ex-accent { background:rgba(224,120,40,.18); color:var(--accent-lt); border-color:rgba(224,120,40,.3); }
         .ex-gray   { background:rgba(255,255,255,.06); color:#94a3b8; border-color:rgba(255,255,255,.1); }
-        .ex-purple { background:rgba(168,85,247,.15); color:#c084fc; border-color:rgba(168,85,247,.25); }
+        .ex-orange { background:rgba(224,120,40,.15); color:#f29a55; border-color:rgba(224,120,40,.25); }
         .ex-val  { color:#e2e8f0; font-weight:600; }
         .ex-dim  { color:#475569; }
         .ex-mono { font-family:'SF Mono','Fira Code',monospace; }
@@ -285,11 +275,6 @@
             padding:6rem 2rem; background:var(--navy);
             position:relative; overflow:hidden;
         }
-        .ai-feedback-section::before {
-            content:''; position:absolute; top:-20%; right:-10%;
-            width:600px; height:600px;
-            background:radial-gradient(circle,rgba(168,85,247,.1),transparent 70%); pointer-events:none;
-        }
         .ai-feedback-inner { position:relative; max-width:860px; margin:0 auto; }
 
         .feedback-showcase {
@@ -301,36 +286,36 @@
 
         .feedback-card {
             background:linear-gradient(135deg,rgba(30,41,59,.95),rgba(15,23,42,.95));
-            border:1px solid rgba(168,85,247,.3);
+            border:1px solid rgba(224,120,40,.3);
             border-radius:20px; overflow:hidden;
-            box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(168,85,247,.1);
+            box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(224,120,40,.1);
         }
         .feedback-card-header {
             display:flex; align-items:center; gap:1rem;
             padding:1.25rem 1.5rem; flex-wrap:wrap;
-            background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(168,85,247,.1));
-            border-bottom:1px solid rgba(168,85,247,.15);
+            background:rgba(224,120,40,.08);
+            border-bottom:1px solid rgba(224,120,40,.15);
         }
         .feedback-avatar {
             width:42px; height:42px; border-radius:50%; flex-shrink:0;
-            background:linear-gradient(135deg,var(--indigo),var(--purple));
+            background:var(--accent);
             display:flex; align-items:center; justify-content:center;
-            font-size:.85rem; font-weight:800; color:white;
+            font-size:.85rem; font-weight:800; color:var(--navy);
         }
         .feedback-name { font-size:.975rem; font-weight:700; color:white; }
         .feedback-event { font-size:.78rem; color:var(--gray); margin-top:.15rem; }
         .placement-badge {
             margin-left:auto;
-            background:linear-gradient(135deg,rgba(168,85,247,.2),rgba(236,72,153,.15));
-            border:1px solid rgba(168,85,247,.35);
-            color:#c084fc; font-size:.78rem; font-weight:700;
+            background:rgba(224,120,40,.14);
+            border:1px solid rgba(224,120,40,.35);
+            color:#f29a55; font-size:.78rem; font-weight:700;
             padding:.3rem .85rem; border-radius:9999px; white-space:nowrap;
         }
         .feedback-body { padding:1.5rem; }
         .feedback-ai-label {
             display:inline-flex; align-items:center; gap:.4rem;
             font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-            color:#c084fc; margin-bottom:1rem;
+            color:#f29a55; margin-bottom:1rem;
         }
         .feedback-ai-label svg { width:14px; height:14px; }
         .feedback-text { font-size:.925rem; color:var(--gray-lt); line-height:1.75; margin-bottom:1.25rem; }
@@ -344,32 +329,22 @@
             padding:6rem 2rem; background:var(--navy);
             position:relative; overflow:hidden;
         }
-        .partner::before {
-            content:''; position:absolute; top:-40%; left:-15%;
-            width:600px; height:600px;
-            background:radial-gradient(circle,rgba(99,102,241,.12),transparent 70%); pointer-events:none;
-        }
-        .partner::after {
-            content:''; position:absolute; bottom:-30%; right:-10%;
-            width:500px; height:500px;
-            background:radial-gradient(circle,rgba(168,85,247,.1),transparent 70%); pointer-events:none;
-        }
         .partner-inner { position:relative; max-width:900px; margin:0 auto; text-align:center; }
         .partner-box {
-            background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(168,85,247,.1));
-            border:1px solid rgba(99,102,241,.22); border-radius:24px; padding:4rem 3rem;
+            background:var(--navy-light);
+            border:1px solid rgba(148,163,184,.22); border-radius:24px; padding:4rem 3rem;
         }
         .benefits { display:flex; flex-direction:column; gap:.85rem; margin:2rem auto; max-width:500px; text-align:left; }
         .benefit { display:flex; align-items:flex-start; gap:.75rem; color:var(--gray-lt); font-size:.93rem; }
         .check {
             width:22px; height:22px; border-radius:50%;
-            background:linear-gradient(135deg,var(--indigo),var(--purple));
+            background:var(--accent);
             display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
         }
         .check svg { width:11px; height:11px; }
 
         /* ── FOOTER ── */
-        footer { background:rgba(0,0,0,.45); border-top:1px solid rgba(99,102,241,.1); padding:2rem; }
+        footer { background:rgba(0,0,0,.45); border-top:1px solid rgba(148,163,184,.1); padding:2rem; }
         .foot-inner {
             max-width:1200px; margin:0 auto;
             display:flex; align-items:center; justify-content:space-between;
@@ -378,7 +353,7 @@
         .foot-copy { color:var(--gray); font-size:.85rem; }
         .foot-links { display:flex; gap:1.5rem; }
         .foot-links a { color:var(--gray); font-size:.85rem; text-decoration:none; transition:color .2s; }
-        .foot-links a:hover { color:var(--indigo-lt); }
+        .foot-links a:hover { color:var(--accent-lt); }
 
         @media(max-width:640px){
             nav { padding:.875rem 1.25rem; }
@@ -554,7 +529,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
                 </div>
                 <h3>Tournament Management</h3>
                 <p>Create events, configure divisions, build draws and manage the full competition lifecycle from a single intuitive panel.</p>
@@ -568,14 +543,14 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                 </div>
                 <h3>Registrations</h3>
                 <p>Streamline competitor sign-ups with custom registration forms, automatic confirmation notifications, and capacity limits per division.</p>
                 <div class="card-example">
                     <div style="display:flex;gap:0;margin-bottom:.55rem;">
                         <span class="ex-badge ex-green" style="border-radius:9999px 0 0 9999px;padding:.2rem .6rem;">✓ Details</span>
-                        <span class="ex-badge ex-indigo" style="border-radius:0 9999px 9999px 0;padding:.2rem .6rem;border-left:none;">2 Choose Events</span>
+                        <span class="ex-badge ex-accent" style="border-radius:0 9999px 9999px 0;padding:.2rem .6rem;border-left:none;">2 Choose Events</span>
                     </div>
                     <div class="ex-row"><span>Kata</span><span class="ex-dim">— Intermediate Female U18</span><span class="ex-badge ex-green" style="margin-left:auto">✓</span></div>
                     <div class="ex-row"><span>Open Kumite</span><span class="ex-dim">— Adult Male</span><span class="ex-badge ex-green" style="margin-left:auto">✓</span></div>
@@ -584,7 +559,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 14h3v3m0 4h4m-7 0v-4m4-3v3"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 14h3v3m0 4h4m-7 0v-4m4-3v3"/></svg>
                 </div>
                 <h3>QR Check-In &amp; Weigh-Ins</h3>
                 <p>Scan competitors in at the door using unique QR codes and record weigh-in results on the spot. Fast, contactless, and eliminates manual paper lists on event day.</p>
@@ -597,7 +572,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
                 <h3>Live Scoring</h3>
                 <p>Score timed bouts in real time with configurable round timers, tiebreak rounds, and overtime support. Judges use quick-tap score events; spectators and athletes see results the moment they're posted.</p>
@@ -611,13 +586,13 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                 </div>
                 <h3>Competitor Portal</h3>
                 <p>Athletes manage their profiles, view event schedules, track registrations, manage dojo affiliations, and access results through a clean self-service portal.</p>
                 <div class="card-example">
                     <div class="ex-row" style="align-items:flex-start;gap:.6rem">
-                        <div style="width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--indigo),var(--purple));display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-size:.5rem;font-weight:800;color:white;line-height:1.2;letter-spacing:.03em">
+                        <div style="width:30px;height:30px;border-radius:6px;background:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-size:.5rem;font-weight:800;color:var(--navy);line-height:1.2;letter-spacing:.03em">
                             <span>JUN</span><span style="font-size:.85rem;line-height:1">8</span>
                         </div>
                         <div style="flex:1;min-width:0">
@@ -625,14 +600,14 @@
                             <div class="ex-dim">Check-in 8:30 am &middot; City Sports Centre</div>
                         </div>
                     </div>
-                    <div class="ex-row"><span class="ex-dim">Jordan Lee</span><span class="ex-badge ex-indigo" style="margin-left:auto">Register now →</span></div>
+                    <div class="ex-row"><span class="ex-dim">Jordan Lee</span><span class="ex-badge ex-accent" style="margin-left:auto">Register now →</span></div>
                     <div class="ex-row"><span>&#x1F948;</span><span>2nd &mdash; Kata (Intermediate Female U18)</span></div>
                 </div>
             </article>
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 </div>
                 <h3>Notifications &amp; Messaging</h3>
                 <p>Keep everyone in the loop with automatic confirmations, schedule updates, and draw announcements. Send targeted competition messages to competitors for last-minute changes — no manual emailing required.</p>
@@ -645,7 +620,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                 </div>
                 <h3>Event Organisation</h3>
                 <p>A full back-office for event organisers — manage members, clubs, officials and events across multiple locations from one place.</p>
@@ -658,7 +633,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
                 </div>
                 <h3>Flexible Event Configuration</h3>
                 <p>Configure every event exactly how your sport demands — set weight categories, age groups, scoring formats, and tiebreak rules. No two disciplines are the same, and Kompetic doesn't pretend they are.</p>
@@ -674,7 +649,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                 </div>
                 <h3>Competition Templates</h3>
                 <p>Save your event configuration as a reusable template. Spin up repeat tournaments — same divisions, rules, and scoring settings — in minutes instead of hours.</p>
@@ -682,7 +657,7 @@
                     <div class="ex-label">Saved templates</div>
                     <div class="ex-row" style="align-items:flex-start">
                         <div style="flex:1"><div class="ex-val">📋 Autumn Regional</div><div class="ex-dim">Kata &middot; Kumite &middot; Weapons &middot; 5 age bands &middot; Mat A / B / C</div></div>
-                        <span class="ex-badge ex-indigo" style="flex-shrink:0">Use →</span>
+                        <span class="ex-badge ex-accent" style="flex-shrink:0">Use →</span>
                     </div>
                     <div class="ex-row"><span class="ex-dim">Last used for</span><span>Winter Invitational &mdash; set up in 4 min</span></div>
                 </div>
@@ -690,7 +665,7 @@
 
             <article class="card">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#818cf8" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l3-3 2 2 4-4 3 3 3-3"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l3-3 2 2 4-4 3 3 3-3"/></svg>
                 </div>
                 <h3>Results &amp; Placements</h3>
                 <p>Rankings are calculated automatically from live scores and published instantly. Manual placement overrides handle edge cases without disrupting the rest of the draw.</p>
@@ -705,14 +680,14 @@
 
             <article class="card ai">
                 <div class="icon-wrap" aria-hidden="true">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="#c084fc" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
                 </div>
                 <h3>AI Insights <span class="ai-pill">AI</span></h3>
                 <p>Kompetic analyses your event data to surface performance trends, participation patterns, and actionable recommendations — helping you run better competitions every time.</p>
-                <div class="card-example" style="border-color:rgba(168,85,247,.15)">
+                <div class="card-example" style="border-color:rgba(224,120,40,.15)">
                     <div style="color:#86efac;font-size:.68rem;font-weight:700;margin-bottom:.3rem">✅ Action Items</div>
                     <div class="ex-dim" style="padding-left:.5rem;margin-bottom:.45rem">&middot; 3 solo divisions — combine Kata Beginner U12 + U14</div>
-                    <div style="color:#c084fc;font-size:.68rem;font-weight:700;margin-bottom:.3rem">🌟 What's Going Well</div>
+                    <div style="color:#f29a55;font-size:.68rem;font-weight:700;margin-bottom:.3rem">🌟 What's Going Well</div>
                     <div class="ex-dim" style="padding-left:.5rem;margin-bottom:.45rem">&middot; 18 new registrations in last 7 days — strong momentum</div>
                     <div style="color:#93c5fd;font-size:.68rem;font-weight:700;margin-bottom:.3rem">💰 Financial Summary</div>
                     <div class="ex-dim" style="padding-left:.5rem">&middot; $1,240 received &middot; $320 outstanding (4 registrations)</div>
@@ -743,7 +718,7 @@
                     </div>
                     <div class="feedback-body">
                         <div class="feedback-ai-label" aria-label="AI-generated feedback">
-                            <svg fill="none" viewBox="0 0 24 24" stroke="#c084fc" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            <svg fill="none" viewBox="0 0 24 24" stroke="#f29a55" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
                             AI Feedback
                         </div>
                         <p class="feedback-text">
@@ -768,19 +743,19 @@
 
                 <div class="benefits" role="list">
                     <div class="benefit" role="listitem">
-                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="#0f172a" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
                         <span><strong style="color:white;">Free lifetime access</strong> when Kompetic fully launches — no subscription fees, no catch.</span>
                     </div>
                     <div class="benefit" role="listitem">
-                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="#0f172a" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
                         <span><strong style="color:white;">Influence the roadmap</strong> — tell us what matters most and see it built into the platform.</span>
                     </div>
                     <div class="benefit" role="listitem">
-                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="#0f172a" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
                         <span><strong style="color:white;">Priority onboarding</strong> with dedicated support from the Kompetic team from day one.</span>
                     </div>
                     <div class="benefit" role="listitem">
-                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
+                        <div class="check" aria-hidden="true"><svg fill="none" viewBox="0 0 24 24" stroke="#0f172a" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>
                         <span><strong style="color:white;">Run real events</strong> on the platform ahead of the public launch — be first to the podium.</span>
                     </div>
                 </div>
