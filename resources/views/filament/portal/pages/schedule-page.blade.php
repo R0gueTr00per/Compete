@@ -277,7 +277,7 @@
                                         <div x-show="day === '{{ $cday->id }}'">
                                             @foreach ($mobilePerDay[$cday->id] as $row)
                                                 @if ($row['type'] === 'break')
-                                                    <div class="w-full rounded bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 px-1 py-1.5 text-center mb-1">
+                                                    <div class="w-full rounded bg-amber-100 dark:bg-amber-800/40 border border-amber-400 dark:border-amber-500 px-1 py-1.5 text-center mb-1">
                                                         <span class="text-xs font-semibold text-amber-700 dark:text-amber-400 leading-none">Break</span>
                                                     </div>
                                                 @else
@@ -285,7 +285,7 @@
                                                         $div = $row['div'];
                                                         $isMyDiv = in_array($div->id, $myDivisionIds);
                                                         $cardBg  = $div->status === 'complete'
-                                                            ? 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700'
+                                                            ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
                                                             : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
                                                         if ($isMyDiv) $cardBg .= ' ring-2 ring-gray-800 dark:ring-white';
                                                     @endphp
@@ -315,7 +315,7 @@
                                 @else
                                     @foreach ($mobileTimeline as $row)
                                         @if ($row['type'] === 'break')
-                                            <div class="w-full rounded bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 px-1 py-1.5 text-center">
+                                            <div class="w-full rounded bg-amber-100 dark:bg-amber-800/40 border border-amber-400 dark:border-amber-500 px-1 py-1.5 text-center">
                                                 <span class="text-xs font-semibold text-amber-700 dark:text-amber-400 leading-none">Break</span>
                                             </div>
                                         @else
@@ -323,7 +323,7 @@
                                                 $div = $row['div'];
                                                 $isMyDiv = in_array($div->id, $myDivisionIds);
                                                 $cardBg  = $div->status === 'complete'
-                                                    ? 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700'
+                                                    ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
                                                     : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
                                                 if ($isMyDiv) $cardBg .= ' ring-2 ring-gray-800 dark:ring-white';
                                             @endphp
@@ -392,11 +392,11 @@
                                             <span class="text-xs text-gray-400 tabular-nums">{{ tenant_time($div->planned_start_at) }}</span>
                                             @if ($driftMin !== null && abs($driftMin) < 1440)
                                                 @php
-                                                    if ($driftMin < 0)      $driftCls = 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
-                                                    elseif ($driftMin === 0) $driftCls = 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
-                                                    elseif ($driftMin <= 5)  $driftCls = 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
-                                                    elseif ($driftMin <= 15) $driftCls = 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
-                                                    else                    $driftCls = 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
+                                                    if ($driftMin < 0)      $driftCls = 'bg-blue-200 dark:bg-blue-800/60 text-blue-900 dark:text-blue-100';
+                                                    elseif ($driftMin === 0) $driftCls = 'bg-green-200 dark:bg-green-800/60 text-green-900 dark:text-green-100';
+                                                    elseif ($driftMin <= 5)  $driftCls = 'bg-green-200 dark:bg-green-800/60 text-green-900 dark:text-green-100';
+                                                    elseif ($driftMin <= 15) $driftCls = 'bg-amber-200 dark:bg-amber-800/60 text-amber-900 dark:text-amber-100';
+                                                    else                    $driftCls = 'bg-red-200 dark:bg-red-800/60 text-red-900 dark:text-red-100';
                                                     $driftLabel = $driftMin < 0 ? abs($driftMin) . 'm early' : ($driftMin === 0 ? 'On time' : '+' . $driftMin . 'm');
                                                 @endphp
                                                 <span class="inline-block rounded px-1 py-0.5 text-xs font-medium {{ $driftCls }}">{{ $driftLabel }}</span>
@@ -482,7 +482,7 @@
                                         <div x-show="day === '{{ $cday->id }}'">
                                             @foreach ($desktopPerDay[$cday->id] as $row)
                                                 @if ($row['type'] === 'break')
-                                                    <div class="px-3 py-2 my-1 rounded bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700">
+                                                    <div class="px-3 py-2 my-1 rounded bg-amber-100 dark:bg-amber-800/40 border border-amber-400 dark:border-amber-500">
                                                         <div class="flex items-center gap-2">
                                                             <svg class="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                                                 <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"/>
@@ -496,7 +496,7 @@
                                                         $div = $row['div'];
                                                         $isMyDiv   = in_array($div->id, $myDivisionIds);
                                                         $cardClass = $div->status === 'complete'
-                                                            ? 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700'
+                                                            ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
                                                             : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
                                                         if ($isMyDiv) $cardClass .= ' ring-2 ring-gray-800 dark:ring-white';
                                                     @endphp
@@ -515,11 +515,11 @@
                                                                     <span class="text-xs tabular-nums text-gray-400 dark:text-gray-500">{{ tenant_time($div->planned_start_at) }}</span>
                                                                     @if ($driftMin !== null && abs($driftMin) < 1440)
                                                                         @php
-                                                                            if ($driftMin < 0)      $driftCls = 'bg-blue-100 text-blue-700';
-                                                                            elseif ($driftMin === 0) $driftCls = 'bg-green-100 text-green-700';
-                                                                            elseif ($driftMin <= 5)  $driftCls = 'bg-green-100 text-green-700';
-                                                                            elseif ($driftMin <= 15) $driftCls = 'bg-amber-100 text-amber-700';
-                                                                            else                    $driftCls = 'bg-red-100 text-red-700';
+                                                                            if ($driftMin < 0)      $driftCls = 'bg-blue-200 text-blue-900';
+                                                                            elseif ($driftMin === 0) $driftCls = 'bg-green-200 text-green-900';
+                                                                            elseif ($driftMin <= 5)  $driftCls = 'bg-green-200 text-green-900';
+                                                                            elseif ($driftMin <= 15) $driftCls = 'bg-amber-200 text-amber-900';
+                                                                            else                    $driftCls = 'bg-red-200 text-red-900';
                                                                             $driftLabel = $driftMin < 0 ? abs($driftMin) . 'm early' : ($driftMin === 0 ? 'On time' : '+' . $driftMin . 'm');
                                                                         @endphp
                                                                         <span class="inline-block rounded px-1 py-0.5 text-xs font-medium {{ $driftCls }}">{{ $driftLabel }}</span>
@@ -552,7 +552,7 @@
                                 @else
                                     @foreach ($desktopTimeline as $row)
                                         @if ($row['type'] === 'break')
-                                            <div class="px-3 py-2 my-1 rounded bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700">
+                                            <div class="px-3 py-2 my-1 rounded bg-amber-100 dark:bg-amber-800/40 border border-amber-400 dark:border-amber-500">
                                                 <div class="flex items-center gap-2">
                                                     <svg class="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
                                                         <path d="M5.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75A.75.75 0 0 0 7.25 3h-1.5ZM12.75 3a.75.75 0 0 0-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 0 0 .75-.75V3.75a.75.75 0 0 0-.75-.75h-1.5Z"/>
@@ -566,7 +566,7 @@
                                                 $div = $row['div'];
                                                 $isMyDiv   = in_array($div->id, $myDivisionIds);
                                                 $cardClass = $div->status === 'complete'
-                                                    ? 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700'
+                                                    ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
                                                     : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
                                                 if ($isMyDiv) $cardClass .= ' ring-2 ring-gray-800 dark:ring-white';
                                             @endphp
@@ -585,11 +585,11 @@
                                                             <span class="text-xs tabular-nums text-gray-400 dark:text-gray-500">{{ tenant_time($div->planned_start_at) }}</span>
                                                             @if ($driftMin !== null && abs($driftMin) < 1440)
                                                                 @php
-                                                                    if ($driftMin < 0)      $driftCls = 'bg-blue-100 text-blue-700';
-                                                                    elseif ($driftMin === 0) $driftCls = 'bg-green-100 text-green-700';
-                                                                    elseif ($driftMin <= 5)  $driftCls = 'bg-green-100 text-green-700';
-                                                                    elseif ($driftMin <= 15) $driftCls = 'bg-amber-100 text-amber-700';
-                                                                    else                    $driftCls = 'bg-red-100 text-red-700';
+                                                                    if ($driftMin < 0)      $driftCls = 'bg-blue-200 text-blue-900';
+                                                                    elseif ($driftMin === 0) $driftCls = 'bg-green-200 text-green-900';
+                                                                    elseif ($driftMin <= 5)  $driftCls = 'bg-green-200 text-green-900';
+                                                                    elseif ($driftMin <= 15) $driftCls = 'bg-amber-200 text-amber-900';
+                                                                    else                    $driftCls = 'bg-red-200 text-red-900';
                                                                     $driftLabel = $driftMin < 0 ? abs($driftMin) . 'm early' : ($driftMin === 0 ? 'On time' : '+' . $driftMin . 'm');
                                                                 @endphp
                                                                 <span class="inline-block rounded px-1 py-0.5 text-xs font-medium {{ $driftCls }}">{{ $driftLabel }}</span>

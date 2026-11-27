@@ -71,7 +71,7 @@
                 <img src="{{ asset('images/logo2.png') }}" alt="Kompetic" class="w-32 h-32 object-contain opacity-40 dark:opacity-25" />
                 <div class="text-center">
                     <p class="text-base font-semibold text-gray-700 dark:text-gray-200">No competitions right now</p>
-                    <p class="mt-1 text-sm text-gray-400 dark:text-gray-500 max-w-xs">Your organisation hasn't opened any competitions yet. Check back soon — you'll see them here when registration opens.</p>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 max-w-xs">Your organisation hasn't opened any competitions yet. Check back soon — you'll see them here when registration opens.</p>
                 </div>
             </div>
         </x-filament::section>
@@ -89,7 +89,7 @@
                 };
 
                 $statusBadgeClass = match($competition->status) {
-                    'advertise'         => 'bg-indigo-100/60 text-indigo-700 border-indigo-200/60 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-700/40',
+                    'advertise'         => 'bg-violet-100/70 text-violet-700 border-violet-300/60 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-400/40',
                     'open'              => 'bg-green-100/60 text-green-700 border-green-200/60 dark:bg-green-900/30 dark:text-green-300 dark:border-green-700/40',
                     'enrolments_closed' => 'bg-gray-100/60 text-gray-500 border-gray-200/60 dark:bg-gray-800/40 dark:text-gray-400 dark:border-gray-700/40',
                     'running'           => 'bg-blue-100/60 text-blue-700 border-blue-200/60 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700/40',
@@ -106,19 +106,16 @@
                 };
 
                 $accentColorClass = match($competition->status) {
-                    'advertise'         => 'border-l-indigo-400 dark:border-l-indigo-500',
-                    'open'              => 'border-l-green-400 dark:border-l-green-500',
-                    'enrolments_closed' => 'border-l-gray-300 dark:border-l-slate-600',
-                    'running'           => 'border-l-blue-400 dark:border-l-blue-500',
-                    'complete'          => 'border-l-gray-300 dark:border-l-slate-600',
-                    default             => 'border-l-gray-200 dark:border-l-slate-700',
+                    'advertise' => 'accent-violet',
+                    'open'      => 'accent-green',
+                    'running'   => 'accent-blue',
+                    default     => 'accent-gray',
                 };
 
                 $glowClass = match($competition->status) {
-                    'advertise' => 'shadow-[0_0_20px_-5px_rgba(129,140,248,0.35)]',
-                    'open'      => 'shadow-[0_0_20px_-5px_rgba(74,222,128,0.35)]',
-                    'running'   => 'shadow-[0_0_20px_-5px_rgba(96,165,250,0.35)]',
-                    default     => '',
+                    'running'           => 'card-glow-strong',
+                    'advertise', 'open' => 'card-glow',
+                    default             => '',
                 };
 
                 $showSchedule  = $competition->status === 'running';
@@ -136,7 +133,7 @@
             >
 
                 {{-- Competition header --}}
-                <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 flex items-center gap-3">
+                <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-black/20 flex items-center gap-3">
 
                     {{-- Date calendar widget --}}
                     <div class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-12 rounded-lg bg-primary-500 dark:bg-primary-600 text-white text-center leading-none select-none shadow-sm">
@@ -197,25 +194,20 @@
                             @endif
                         </p>
                         @if ($isMultiDay)
-                            <div class="mt-1 space-y-0.5">
+                            <div class="my-1.5 grid max-w-md grid-cols-4 gap-x-3 gap-y-1 text-xs text-gray-700 dark:text-gray-300">
+                                @foreach (['Day', 'Check-in', 'Starts', 'Ends'] as $heading)
+                                    <span class="text-gray-500 dark:text-gray-400">{{ $heading }}</span>
+                                @endforeach
                                 @foreach ($competition->competitionDays as $compDay)
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">
-                                        <span class="font-medium text-gray-700 dark:text-gray-300">{{ $compDay->date->format('D j M') }}</span>
-                                        @if ($compDay->checkin_time)
-                                            &mdash; Check-in {{ tenant_time($compDay->checkin_time) }}
-                                        @endif
-                                        @if ($compDay->start_time)
-                                            &mdash; Starts {{ tenant_time($compDay->start_time) }}
-                                        @endif
-                                        @if ($compDay->end_time)
-                                            &mdash; Ends {{ tenant_time($compDay->end_time) }}
-                                        @endif
-                                    </p>
+                                    <span class="font-semibold text-gray-900 dark:text-white">{{ $compDay->date->format('D j M') }}</span>
+                                    <span class="font-semibold text-primary-700 dark:text-primary-300">{{ $compDay->checkin_time ? tenant_time($compDay->checkin_time) : '—' }}</span>
+                                    <span>{{ $compDay->start_time ? tenant_time($compDay->start_time) : '—' }}</span>
+                                    <span>{{ $compDay->end_time ? tenant_time($compDay->end_time) : '—' }}</span>
                                 @endforeach
                             </div>
                         @endif
                         @if ($enrolledCount > 0 && $competition->status !== 'advertise')
-                            <p class="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                                 {{ $enrolledCount }} {{ Str::plural('athlete', $enrolledCount) }} registered &middot; {{ tenant_money($totalFee) }} total
                             </p>
                         @endif
@@ -253,7 +245,7 @@
                             return 2;
                         });
                 @endphp
-                <div class="p-3 space-y-2">
+                <div class="px-1 divide-y divide-gray-100 dark:divide-gray-800">
                     @foreach ($sortedProfiles as $profile)
                         @php
                             $enrolment     = $allEnrolments->get($profile->id)?->get($competition->id);
@@ -270,7 +262,7 @@
                         @if (! $isEnrolled && ! $inCart && ! $canRegister) @continue @endif
 
                         <div x-data="{ qrOpen: false }"
-                             class="rounded-lg border border-gray-100 dark:border-gray-700/60 bg-gray-50 dark:bg-gray-800 p-3 hover:bg-gray-100 dark:hover:bg-gray-700/60 transition-colors">
+                             class="p-3">
 
                             {{-- Profile row header --}}
                             <div class="flex items-center gap-3">
@@ -282,13 +274,13 @@
                                              class="w-8 h-8 rounded-full object-cover border border-gray-200 dark:border-gray-600" />
                                     @else
                                         <div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 flex items-center justify-center">
-                                            <x-heroicon-o-user class="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                                            <x-heroicon-o-user class="w-4 h-4 text-gray-500 dark:text-gray-400" />
                                         </div>
                                     @endif
                                 </div>
 
                                 <div class="flex-1 flex items-center gap-1.5 min-w-0 flex-wrap">
-                                    <span class="text-sm font-medium text-gray-900 dark:text-white">
+                                    <span class="text-base font-semibold text-gray-900 dark:text-white">
                                         {{ $profile->full_name }}
                                         @unless ($profile->is_active)
                                             <span class="ml-1 text-xs font-normal text-warning-600">(Inactive)</span>
@@ -359,7 +351,7 @@
                                 @if ($canShowQr)
                                     <div x-on:click="qrOpen = true"
                                          class="qr-reveal sm:hidden flex flex-col items-center gap-1 py-3 border-b border-gray-100 dark:border-slate-700 cursor-pointer active:opacity-70 transition-opacity">
-                                        <p class="text-xs text-gray-400 dark:text-gray-500">{{ $canShowPayQr ? 'Payment QR' : 'Check-in QR' }} <span class="text-gray-300 dark:text-gray-600">&middot; tap to enlarge</span></p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ $canShowPayQr ? 'Payment QR' : 'Check-in QR' }} <span class="text-gray-300 dark:text-gray-600">&middot; tap to enlarge</span></p>
                                         <x-qr-code :value="$canShowPayQr ? \App\Filament\Portal\Pages\AcceptPaymentPage::getUrl(['code' => $enrolment->checkin_code]) : (url('/manage/check-in') . '?competition_id=' . $competition->id . '&code=' . $enrolment->checkin_code)" :size="128" />
                                         <span class="text-xs font-mono font-semibold tracking-widest text-gray-600 dark:text-gray-400">{{ $enrolment->checkin_code }}</span>
                                     </div>
@@ -386,7 +378,7 @@
 
                                 {{-- Profile attributes row --}}
                                 @if ($enrolment->display_rank !== '—' || $enrolment->weight_kg || $enrolment->dojo_name || $enrolment->guest_style)
-                                <div class="mt-0.5 sm:ml-11 flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500 flex-wrap">
+                                <div class="mt-0.5 sm:ml-11 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 flex-wrap">
                                     @if ($enrolment->display_rank !== '—')
                                         <span>{{ $enrolment->display_rank }}</span>
                                     @endif
@@ -426,11 +418,11 @@
                                                         <x-heroicon-m-check class="w-3 h-3" />Checked in
                                                     </span>
                                                 @elseif (! $dayCheckedIn && in_array($competition->status, ['enrolments_closed', 'running']))
-                                                    <span class="text-xs text-gray-400 dark:text-gray-500">Not yet checked in</span>
+                                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/40 flex-shrink-0">Not yet checked in</span>
                                                 @endif
                                             </div>
                                             @if ($dayEvents->isNotEmpty())
-                                                <div class="flex flex-wrap gap-1.5">
+                                                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5">
                                                     @foreach ($dayEvents as $ee)
                                                         @include('filament.portal.partials.event-chip', ['ee' => $ee])
                                                     @endforeach
@@ -442,8 +434,8 @@
                                     @php $unassigned = $byDay->get(null, collect()); @endphp
                                     @if ($unassigned->isNotEmpty())
                                         <div class="mt-2 sm:ml-11">
-                                            <span class="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-1.5 block">Day TBC</span>
-                                            <div class="flex flex-wrap gap-1.5">
+                                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 block">Day TBC</span>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5">
                                                 @foreach ($unassigned as $ee)
                                                     @include('filament.portal.partials.event-chip', ['ee' => $ee])
                                                 @endforeach
@@ -451,7 +443,7 @@
                                         </div>
                                     @endif
                                 @else
-                                    <div class="mt-2 sm:ml-11 flex flex-wrap gap-1.5">
+                                    <div class="mt-2 sm:ml-11 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-1.5">
                                         @forelse ($enrolment->activeEvents as $ee)
                                             @include('filament.portal.partials.event-chip', ['ee' => $ee])
                                         @empty
@@ -462,12 +454,12 @@
 
                                 {{-- AI summary --}}
                                 @if ($enrolment->ai_summary)
-                                    <div class="sm:ml-11 mt-2 flex items-start gap-1.5 rounded-lg border border-primary-200/70 dark:border-primary-600/30 bg-primary-50/30 dark:bg-primary-900/10 px-2.5 py-2" style="box-shadow:0 0 12px 4px rgba(99,102,241,0.25)">
+                                    <div class="sm:ml-11 mt-2 flex items-start gap-1.5 rounded-lg border border-primary-200 dark:border-primary-400/30 bg-primary-50 dark:bg-primary-500/10 px-3 py-2.5">
                                         <x-heroicon-m-sparkles class="w-3.5 h-3.5 text-primary-400 dark:text-primary-500 shrink-0 mt-0.5" />
-                                        <p class="text-xs italic text-gray-500 dark:text-gray-400 whitespace-pre-line">{!! nl2br(e($enrolment->ai_summary)) !!}</p>
+                                        <p class="text-xs leading-relaxed text-gray-700 dark:text-gray-200 whitespace-pre-line">{!! nl2br(e($enrolment->ai_summary)) !!}</p>
                                     </div>
                                 @elseif ($this->isSummaryGenerating($competition->id))
-                                    <div wire:poll.10s class="sm:ml-11 mt-2 flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
+                                    <div wire:poll.10s class="sm:ml-11 mt-2 flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
                                         <svg class="w-3.5 h-3.5 animate-spin text-primary-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
                                         <span class="italic">Generating your summary…</span>
                                     </div>
@@ -485,11 +477,11 @@
                                             <p class="text-xs text-gray-500 -mt-2">{{ $competition->name }}</p>
                                             <div class="flex flex-col items-center gap-1 text-center">
                                                 <span class="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">{{ $canShowPayQr ? 'Payment QR code' : 'Check-in QR code' }}</span>
-                                                <span class="text-xs text-gray-400 dark:text-gray-500">{{ $canShowPayQr ? 'Show this to your instructor to pay' : 'Show this to the official at the door' }}</span>
+                                                <span class="text-xs text-gray-500 dark:text-gray-400">{{ $canShowPayQr ? 'Show this to your instructor to pay' : 'Show this to the official at the door' }}</span>
                                             </div>
                                             <x-qr-code :value="$canShowPayQr ? \App\Filament\Portal\Pages\AcceptPaymentPage::getUrl(['code' => $enrolment->checkin_code]) : (url('/manage/check-in') . '?competition_id=' . $competition->id . '&code=' . $enrolment->checkin_code)" :size="240" />
                                             <span class="text-2xl font-mono font-bold tracking-widest text-gray-700 dark:text-gray-300">{{ $enrolment->checkin_code }}</span>
-                                            <p class="text-xs text-gray-400 dark:text-gray-500">Tap anywhere to close</p>
+                                            <p class="text-xs text-gray-500 dark:text-gray-400">Tap anywhere to close</p>
                                         </div>
                                     </div>
                                 @endif

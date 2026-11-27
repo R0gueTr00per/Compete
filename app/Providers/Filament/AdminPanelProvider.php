@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('3.5rem')
             ->colors([
                 'primary' => Color::Orange,
+                'gray'    => Color::Zinc,
             ])
             ->navigationGroups([
                 'System',
@@ -88,24 +89,25 @@ class AdminPanelProvider extends PanelProvider
                         --app-accent:         #e07828;
                         --app-sidebar:        #f8fafc;
                         --app-sidebar-border: #e2e8f0;
-                        --app-bg:             #f1f5f9;
+                        --app-bg:             #eef1f5;
                         --app-card:           #ffffff;
                         --app-card-header:    #f8fafc;
                         --app-card-border:    #e5e7eb;
                         --app-nav-active-bg:  #eff6ff;
                         --app-nav-active-fg:  #1e3a6e;
-                        --app-nav-fg:         #64748b;
+                        --app-nav-fg:         #52525b;
                     }
                     .dark {
-                        --app-sidebar:        #0f172a;
+                        --app-topbar:         #18181b;
+                        --app-sidebar:        #1b1b1e;
                         --app-sidebar-border: rgba(255,255,255,0.06);
-                        --app-bg:             #1e293b;
-                        --app-card:           #0f172a;
-                        --app-card-header:    #0a1020;
+                        --app-bg:             #111113;
+                        --app-card:           #1b1b1e;
+                        --app-card-header:    #222226;
                         --app-card-border:    rgba(255,255,255,0.08);
                         --app-nav-active-bg:  rgba(224,120,40,0.12);
                         --app-nav-active-fg:  #e07828;
-                        --app-nav-fg:         #94a3b8;
+                        --app-nav-fg:         #a8a8b2;
                     }
 
                     /* Page header layout */
@@ -132,8 +134,8 @@ class AdminPanelProvider extends PanelProvider
                     .fi-dropdown-panel * { color: #374151 !important; }
                     .fi-dropdown-panel svg, .fi-dropdown-panel svg * { color: #374151 !important; fill: currentColor !important; }
                     .dark .fi-dropdown-panel { background-color: var(--app-card) !important; border-color: var(--app-card-border) !important; }
-                    .dark .fi-dropdown-panel * { color: #e2e8f0 !important; }
-                    .dark .fi-dropdown-panel svg, .dark .fi-dropdown-panel svg * { color: #e2e8f0 !important; fill: currentColor !important; }
+                    .dark .fi-dropdown-panel * { color: #e4e4e7 !important; }
+                    .dark .fi-dropdown-panel svg, .dark .fi-dropdown-panel svg * { color: #e4e4e7 !important; fill: currentColor !important; }
                     .fi-dropdown-panel *:hover { background-color: rgba(0,0,0,0.04) !important; color: #111827 !important; }
                     .dark .fi-dropdown-panel *:hover { background-color: rgba(255,255,255,0.06) !important; color: #ffffff !important; }
 
@@ -141,7 +143,7 @@ class AdminPanelProvider extends PanelProvider
                     .fi-sidebar { background-color: var(--app-sidebar) !important; border-right-color: var(--app-sidebar-border) !important; }
                     .fi-sidebar-header { background-color: var(--app-sidebar) !important; border-bottom-color: var(--app-sidebar-border) !important; }
                     .fi-sidebar-group-label { color: #94a3b8 !important; }
-                    .dark .fi-sidebar-group-label { color: #475569 !important; }
+                    .dark .fi-sidebar-group-label { color: #8a8a94 !important; }
                     .fi-sidebar-item-button { color: var(--app-nav-fg) !important; border-right: 3px solid transparent !important; border-radius: 0 !important; }
                     .fi-sidebar-item-button:hover { background-color: rgba(30,58,110,0.06) !important; }
                     .dark .fi-sidebar-item-button:hover { background-color: rgba(255,255,255,0.05) !important; }

@@ -1,4 +1,4 @@
-<div class="inline-flex items-stretch rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-xs shadow-sm overflow-hidden">
+<div class="flex items-stretch rounded-md border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 text-xs shadow-sm overflow-hidden">
     @if ($ee->result)
         @if ($ee->result->disqualified)
             <div class="flex items-center px-2 bg-danger-50 dark:bg-danger-900/20 border-r border-gray-200 dark:border-slate-600 shrink-0">
@@ -25,9 +25,9 @@
             {{ $ee->competitionEvent->name }}@if ($ee->competitionEvent->requires_partner) <span class="ml-1 {{ $ee->yakusuko_complete ? 'text-success-500' : 'text-warning-500' }}">{{ $ee->yakusuko_complete ? '✓' : '?' }} Partner</span>@endif
         </span>
         @if ($ee->division)
-            <span class="text-[0.65rem] text-gray-400 dark:text-gray-500 mt-0.5 leading-snug">{{ $ee->division->label }}</span>
+            <span class="text-[0.65rem] text-gray-500 dark:text-gray-400 mt-0.5 leading-snug">{{ $ee->division->label }}</span>
         @else
-            <span class="text-[0.65rem] italic text-gray-400 dark:text-gray-500 mt-0.5">TBC</span>
+            <span class="text-[0.65rem] italic text-gray-500 dark:text-gray-400 mt-0.5">TBC</span>
         @endif
     </div>
 </div>

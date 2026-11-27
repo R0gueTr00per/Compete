@@ -26,14 +26,15 @@
                         default             => ucfirst($competition->status),
                     };
                     $statusBadgeClass = match ($competition->status) {
-                        'running'  => 'bg-blue-100/60 text-blue-700 border-blue-200/60 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700/40',
-                        'open'     => 'bg-green-100/60 text-green-700 border-green-200/60 dark:bg-green-900/30 dark:text-green-300 dark:border-green-700/40',
-                        'complete' => 'bg-gray-100/60 text-gray-500 border-gray-200/60 dark:bg-gray-800/40 dark:text-gray-400 dark:border-gray-700/40',
-                        default    => 'bg-gray-100/60 text-gray-500 border-gray-200/60 dark:bg-gray-800/40 dark:text-gray-400 dark:border-gray-700/40',
+                        'running'               => 'bg-blue-100/70 text-blue-700 border-blue-300/60 dark:bg-blue-500/20 dark:text-blue-300 dark:border-blue-400/40',
+                        'open'                  => 'bg-green-100/70 text-green-700 border-green-300/60 dark:bg-green-500/20 dark:text-green-300 dark:border-green-400/40',
+                        'enrolments_closed'     => 'bg-amber-100/70 text-amber-700 border-amber-300/60 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/40',
+                        'planning', 'advertise' => 'bg-violet-100/70 text-violet-700 border-violet-300/60 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-400/40',
+                        default                 => 'bg-gray-100 text-gray-600 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700',
                     };
-                    $enrolmentsColor = $competition->status === 'open'     ? 'success'  : 'gray';
+                    $enrolmentsColor = $competition->status === 'open'     ? 'primary'  : 'gray';
                     $schedulingColor = $competition->status === 'enrolments_closed' ? 'primary' : 'gray';
-                    $scoringColor    = $competition->status === 'running'  ? 'warning'  : 'gray';
+                    $scoringColor    = $competition->status === 'running'  ? 'primary'  : 'gray';
 
                     // Countdown chip
                     $daysUntil       = (int) now()->startOfDay()->diffInDays($competition->competition_date->copy()->startOfDay(), false);
@@ -45,10 +46,10 @@
                         default           => abs($daysUntil) . ' days ago',
                     };
                     $countdownClass  = match(true) {
-                        $daysUntil <= 0  => 'bg-gray-100/60 text-gray-400 border-gray-200/60 dark:bg-gray-800/40 dark:text-gray-500 dark:border-gray-600/40',
+                        $daysUntil <= 0  => 'bg-transparent text-gray-500 border-gray-200 dark:text-gray-400 dark:border-gray-700',
                         $daysUntil <= 3  => 'bg-red-100/70 text-red-700 border-red-200/70 dark:bg-red-900/30 dark:text-red-300 dark:border-red-700/40',
                         $daysUntil <= 7  => 'bg-amber-100/70 text-amber-700 border-amber-200/70 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700/40',
-                        default          => 'bg-gray-100/60 text-gray-400 border-gray-200/60 dark:bg-gray-800/40 dark:text-gray-500 dark:border-gray-600/40',
+                        default          => 'bg-transparent text-gray-500 border-gray-200 dark:text-gray-400 dark:border-gray-700',
                     };
 
                     // Which button to spotlight as the primary next action
@@ -90,19 +91,16 @@
                         default             => 'accent-violet',
                     };
                     $cardGlow = match ($competition->status) {
-                        'open'              => 'shadow-[0_0_20px_-5px_rgba(74,222,128,0.45)]',
-                        'planning'          => 'shadow-[0_0_20px_-5px_rgba(167,139,250,0.45)]',
-                        'advertise'         => 'shadow-[0_0_20px_-5px_rgba(167,139,250,0.45)]',
-                        'enrolments_closed' => 'shadow-[0_0_20px_-5px_rgba(251,191,36,0.45)]',
-                        'running'           => 'shadow-[0_0_20px_-5px_rgba(96,165,250,0.45)]',
-                        default             => '',
+                        'running'  => 'card-glow-strong',
+                        'complete' => '',
+                        default    => 'card-glow',
                     };
                 @endphp
                 <div class="rounded-xl {{ $cardAccent }} {{ $cardGlow }}">
                 <x-filament::section>
                     <x-slot name="heading">
                         <div class="flex items-center gap-3">
-                            <div class="flex-shrink-0 self-start flex flex-col items-center justify-center w-12 h-12 rounded-lg bg-primary-500 dark:bg-primary-600 text-white text-center leading-none select-none shadow-sm">
+                            <div class="flex-shrink-0 self-start flex flex-col items-center justify-center w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-center leading-none select-none">
                                 <span class="text-[0.65rem] font-bold uppercase tracking-wide opacity-90">{{ $competition->competition_date->format('M') }}</span>
                                 <span class="text-xl font-bold leading-none mt-0.5">{{ $competition->competition_date->format('j') }}</span>
                             </div>
@@ -165,8 +163,7 @@
                                 $line1       = $stepLine1[$step];
                                 $line2       = $stepLine2[$step];
                                 $title       = $stepTitle[$step];
-                                $bgClass     = $isCurrent ? 'bg-primary-500' : ($isPast ? 'bg-gray-400 dark:bg-gray-500' : 'bg-gray-200 dark:bg-gray-700');
-                                $textClass   = $isCurrent || $isPast ? 'text-white' : 'text-gray-500 dark:text-gray-400';
+                                $bgClass     = $isCurrent ? 'stage-current' : ($isPast ? 'stage-done' : 'stage-future');
                                 $shapeClass  = $loop->first ? 'chevron-first' : ($loop->last ? 'chevron-last' : 'chevron-middle');
                             @endphp
                             <div
@@ -181,16 +178,16 @@
                                 @if ($isClickable)
                                     <button
                                         type="button"
-                                        class="{{ $shapeClass }} {{ $bgClass }} {{ $textClass }} w-full h-12 flex flex-col items-center justify-center px-3 select-none"
+                                        class="{{ $shapeClass }} {{ $bgClass }} w-full h-11 flex flex-col items-center justify-center px-3 select-none"
                                         x-on:click="$wire.mountAction('setStatus', { competitionId: {{ $competition->id }}, targetStatus: '{{ $step }}' })"
                                         title="{{ $title }}"
                                     >
-                                        <span class="text-xs font-semibold leading-none">{{ $line1 }}</span>
+                                        <span class="text-xs font-semibold leading-none">@if ($isPast)<span aria-hidden="true">&#10003;</span> @endif{{ $line1 }}</span>
                                         @if ($line2)<span class="text-xs leading-none mt-0.5 opacity-90">{{ $line2 }}</span>@endif
                                     </button>
                                 @else
-                                    <div class="{{ $shapeClass }} {{ $bgClass }} {{ $textClass }} w-full h-12 flex flex-col items-center justify-center px-3 select-none">
-                                        <span class="text-xs font-semibold leading-none">{{ $line1 }}</span>
+                                    <div class="{{ $shapeClass }} {{ $bgClass }} w-full h-11 flex flex-col items-center justify-center px-3 select-none">
+                                        <span class="text-xs font-semibold leading-none">@if ($isPast)<span aria-hidden="true">&#10003;</span> @endif{{ $line1 }}</span>
                                         @if ($line2)<span class="text-xs leading-none mt-0.5 opacity-90">{{ $line2 }}</span>@endif
                                     </div>
                                 @endif
@@ -202,7 +199,7 @@
                     <div class="flex sm:hidden items-center mb-4">
                         {{-- Left partial: past chevron tip peeking in --}}
                         @if ($leftDotCount > 0)
-                            <div class="chevron-partial-left bg-gray-400 dark:bg-gray-500 flex-shrink-0 h-14" style="width: 20px; margin-right: -11px; z-index: 0; position: relative;"></div>
+                            <div class="chevron-partial-left stage-done flex-shrink-0 h-14" style="width: 20px; margin-right: -11px; z-index: 0; position: relative;"></div>
                         @endif
 
                         @foreach ($mobileVisible as $mIdx => $i)
@@ -214,8 +211,7 @@
                                 $line1       = $step === 'enrolments_closed' ? 'Reg.' : $stepLine1[$step];
                                 $line2       = $step === 'open' ? 'Reg.' : $stepLine2[$step];
                                 $title       = $stepTitle[$step];
-                                $bgClass     = $isCurrent ? 'bg-primary-500' : ($isPast ? 'bg-gray-400 dark:bg-gray-500' : 'bg-gray-200 dark:bg-gray-700');
-                                $textClass   = $isCurrent || $isPast ? 'text-white' : 'text-gray-500 dark:text-gray-400';
+                                $bgClass     = $isCurrent ? 'stage-current' : ($isPast ? 'stage-done' : 'stage-future');
                                 $isFirst     = $mIdx === 0;
                                 $isLast      = $mIdx === $mobileCount - 1;
                                 $shapeClass  = $isFirst
@@ -237,16 +233,16 @@
                                 @if ($isClickable)
                                     <button
                                         type="button"
-                                        class="{{ $shapeClass }} {{ $bgClass }} {{ $textClass }} w-full h-14 flex flex-col items-center justify-center px-3 select-none"
+                                        class="{{ $shapeClass }} {{ $bgClass }} w-full h-14 flex flex-col items-center justify-center px-3 select-none"
                                         x-on:click="$wire.mountAction('setStatus', { competitionId: {{ $competition->id }}, targetStatus: '{{ $step }}' })"
                                         title="{{ $title }}"
                                     >
-                                        <span class="text-sm font-semibold leading-none">{{ $line1 }}</span>
+                                        <span class="text-sm font-semibold leading-none">@if ($isPast)<span aria-hidden="true">&#10003;</span> @endif{{ $line1 }}</span>
                                         @if ($line2)<span class="text-xs leading-none mt-0.5 opacity-90">{{ $line2 }}</span>@endif
                                     </button>
                                 @else
-                                    <div class="{{ $shapeClass }} {{ $bgClass }} {{ $textClass }} w-full h-14 flex flex-col items-center justify-center px-3 select-none">
-                                        <span class="text-sm font-semibold leading-none">{{ $line1 }}</span>
+                                    <div class="{{ $shapeClass }} {{ $bgClass }} w-full h-14 flex flex-col items-center justify-center px-3 select-none">
+                                        <span class="text-sm font-semibold leading-none">@if ($isPast)<span aria-hidden="true">&#10003;</span> @endif{{ $line1 }}</span>
                                         @if ($line2)<span class="text-xs leading-none mt-0.5 opacity-90">{{ $line2 }}</span>@endif
                                     </div>
                                 @endif
@@ -255,7 +251,7 @@
 
                         {{-- Right partial: future chevron notch peeking in --}}
                         @if ($rightDotCount > 0)
-                            <div class="chevron-partial-right bg-gray-200 dark:bg-gray-700 flex-shrink-0 h-14" style="width: 20px; z-index: 4; position: relative;"></div>
+                            <div class="chevron-partial-right stage-future flex-shrink-0 h-14" style="width: 20px; z-index: 4; position: relative;"></div>
                         @endif
                     </div>
 
@@ -297,17 +293,18 @@
                             $progressText    = $completed . ' / ' . $total . ' divisions complete';
                         }
 
-                        $barColor = match(true) {
-                            $progressPct === null => null,
-                            $progressPct >= 75    => '#22c55e',
-                            $progressPct >= 40    => '#fbbf24',
-                            default               => '#f87171',
+                        // Matches the card accent; turns green when complete
+                        $barColor = $progressPct >= 100 ? '#22c55e' : match ($competition->status) {
+                            'open'              => '#22c55e',
+                            'enrolments_closed' => '#f59e0b',
+                            'running'           => '#3b82f6',
+                            default             => '#8b5cf6',
                         };
                     @endphp
                     @if ($showProgressBar)
                         <div class="mb-3 flex items-center gap-3" wire:key="{{ $competition->id }}-progress">
                             @if ($progressPct !== null)
-                                <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden min-w-0">
+                                <div class="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden min-w-0">
                                     <div
                                         x-data="{ pct: 0 }"
                                         x-init="requestAnimationFrame(() => setTimeout(() => pct = {{ min($progressPct, 100) }}, 80))"
@@ -317,7 +314,7 @@
                                 </div>
                             @endif
                             <p class="text-xs text-gray-500 dark:text-gray-400 flex-shrink-0 {{ $progressPct === null ? 'w-full' : '' }}">
-                                {{ $progressText }}
+                                {!! preg_replace('/^\d+( \/ \d+)?/', '<strong class="font-bold text-gray-900 dark:text-white">$0</strong>', e($progressText)) !!}
                                 @if ($progressExtra)
                                     <span class="opacity-60 ml-1">{{ $progressExtra }}</span>
                                 @endif
@@ -390,12 +387,12 @@
 
                     {{-- Outstanding platform fee warning (org admin only) --}}
                     @if ($isOrgAdmin && $competition->competition_date->isPast() && ($outstandingFee = $competition->unpaidPlatformFeeTotal()) > 0)
-                        <div class="mt-3 rounded-lg bg-danger-50 dark:bg-danger-950 border border-danger-200 dark:border-danger-800 px-3 py-2 flex items-center justify-between gap-3">
-                            <p class="text-xs text-danger-700 dark:text-danger-400 flex items-center gap-1.5">
+                        <div class="mt-3 rounded-lg bg-danger-50 dark:bg-danger-500/10 border border-danger-200 dark:border-danger-400/30 border-l-4 border-l-danger-600 dark:border-l-danger-500 px-3 py-2 flex items-center justify-between gap-3">
+                            <p class="text-xs text-danger-800 dark:text-danger-200 flex items-center gap-1.5">
                                 <x-heroicon-o-exclamation-triangle class="w-4 h-4 flex-shrink-0" />
-                                Platform fees {{ app('tenant')?->currency ?: 'AUD' }} {{ number_format($outstandingFee, 2) }} outstanding
+                                <span>Platform fees <strong class="font-bold">{{ app('tenant')?->currency ?: 'AUD' }} {{ number_format($outstandingFee, 2) }}</strong> outstanding</span>
                             </p>
-                            <a href="{{ route('filament.org-admin.pages.platform-fees-page') }}" class="text-xs font-medium text-danger-700 dark:text-danger-400 hover:underline whitespace-nowrap">
+                            <a href="{{ route('filament.org-admin.pages.platform-fees-page') }}" class="text-xs font-semibold text-danger-800 dark:text-danger-200 hover:underline whitespace-nowrap">
                                 View →
                             </a>
                         </div>
@@ -435,7 +432,7 @@
                                             <x-heroicon-o-sparkles class="w-3.5 h-3.5 icon-shimmer" />
                                             AI Insights
                                             <span class="font-normal opacity-70">&bull; {{ $insight->generated_at->diffForHumans() }}</span>
-                                            <a href="{{ $insightsUrl }}" class="ml-auto text-xs font-normal text-primary-600 dark:text-primary-400 hover:underline whitespace-nowrap">
+                                            <a href="{{ $insightsUrl }}" class="ml-auto text-xs font-semibold text-primary-700 dark:text-primary-400 hover:underline whitespace-nowrap">
                                                 View full insights →
                                             </a>
                                         </p>
@@ -443,7 +440,7 @@
                                             <ul class="space-y-1">
                                                 @foreach ($bulletLines as $line)
                                                     <li class="text-xs text-gray-600 dark:text-gray-300 flex items-start gap-1.5">
-                                                        <span class="text-primary-500 mt-0.5 flex-shrink-0">•</span>
+                                                        <span class="text-gray-400 dark:text-gray-500 mt-0.5 flex-shrink-0">•</span>
                                                         <span>{{ $line }}</span>
                                                     </li>
                                                 @endforeach
@@ -455,11 +452,11 @@
                                 </div>
                             @else
                                 <div class="flex items-center justify-between gap-3">
-                                    <p class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
                                         <x-heroicon-o-sparkles class="w-3.5 h-3.5" />
                                         No AI insights generated yet
                                     </p>
-                                    <a href="{{ $insightsUrl }}" class="text-xs text-primary-600 dark:text-primary-400 hover:underline whitespace-nowrap">
+                                    <a href="{{ $insightsUrl }}" class="text-xs font-semibold text-primary-700 dark:text-primary-400 hover:underline whitespace-nowrap">
                                         Generate insights →
                                     </a>
                                 </div>
@@ -481,7 +478,7 @@
                                     <x-heroicon-o-clipboard-document-check class="w-3.5 h-3.5 icon-shimmer" />
                                     Tasks
                                 </p>
-                                <a href="{{ $tasksUrl }}" class="text-xs text-primary-600 dark:text-primary-400 hover:underline whitespace-nowrap">
+                                <a href="{{ $tasksUrl }}" class="text-xs font-semibold text-primary-700 dark:text-primary-400 hover:underline whitespace-nowrap">
                                     Manage tasks →
                                 </a>
                             </div>
@@ -502,7 +499,7 @@
                                 @endforeach
                                 @if ($overflowCount > 0)
                                     <li class="pl-6">
-                                        <a href="{{ $tasksUrl }}" class="text-xs text-gray-400 dark:text-gray-500 hover:underline">
+                                        <a href="{{ $tasksUrl }}" class="text-xs text-gray-500 dark:text-gray-400 hover:underline">
                                             + {{ $overflowCount }} more
                                         </a>
                                     </li>

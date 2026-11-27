@@ -137,7 +137,7 @@
                                 @if ($enrolment->ai_summary)
                                     <div class="mt-2 flex items-start gap-1.5 rounded-lg border border-primary-200/70 dark:border-primary-600/30 bg-primary-50/30 dark:bg-primary-900/10 px-2.5 py-2">
                                         <x-heroicon-m-sparkles class="w-3.5 h-3.5 text-primary-400 dark:text-primary-500 shrink-0 mt-0.5" />
-                                        <p class="text-xs italic text-gray-500 dark:text-gray-400 whitespace-pre-line">{!! nl2br(e($enrolment->ai_summary)) !!}</p>
+                                        <p class="text-xs leading-relaxed text-gray-700 dark:text-gray-200 whitespace-pre-line">{!! nl2br(e($enrolment->ai_summary)) !!}</p>
                                     </div>
                                 @endif
                             </div>

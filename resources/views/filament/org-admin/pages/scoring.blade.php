@@ -135,14 +135,16 @@
                     $inProgress = $item->scoring_started && $div->status !== 'complete';
                     $rowAccent  = $div->status === 'complete' ? 'accent-green' : ($inProgress ? 'accent-amber' : 'accent-gray');
                     $rowClass   = $div->status === 'complete'
-                        ? 'bg-green-50 border-green-300 dark:bg-green-900/20 dark:border-green-700'
+                        ? 'bg-green-100 border-green-500 dark:bg-green-800/40 dark:border-green-500'
                         : ($inProgress
-                            ? 'bg-amber-50 border-amber-300 dark:bg-amber-900/20 dark:border-amber-700'
+                            ? 'bg-amber-100 border-amber-500 dark:bg-amber-800/40 dark:border-amber-500'
                             : 'bg-white border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700');
+                    // Secondary text needs more contrast on the coloured fills
+                    $subClass   = $div->status === 'complete' || $inProgress ? 'text-gray-700 dark:text-gray-200' : 'text-gray-500 dark:text-gray-400';
                     $textClass  = $div->status === 'complete'
-                        ? 'text-green-800 dark:text-green-300'
+                        ? 'text-green-900 dark:text-green-200'
                         : ($inProgress
-                            ? 'text-amber-800 dark:text-amber-300'
+                            ? 'text-amber-900 dark:text-amber-200'
                             : 'text-gray-900 dark:text-white');
                 @endphp
                 <div
@@ -167,10 +169,10 @@
                             <p class="text-sm font-medium {{ $textClass }} truncate">
                                 {{ $div->competitionEvent->name }}
                                 @if ($div->location_label)
-                                    <span class="font-normal text-gray-500 dark:text-gray-400">— {{ $div->location_label }}</span>
+                                    <span class="font-normal {{ $subClass }}">— {{ $div->location_label }}</span>
                                 @endif
                             </p>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ $div->label }}</p>
+                            <p class="text-xs {{ $subClass }} truncate">{{ $div->label }}</p>
                             @php
                                 $fmtDuration = function (?int $secs): ?string {
                                     if ($secs === null) return null;
@@ -188,24 +190,24 @@
                                     $showDurationDiff = $durationDiff !== null && $durationDiff !== 0 && abs($durationDiff) <= 1440;
                                     $actualDurStr     = $fmtDuration($item->actual_seconds);
                                 @endphp
-                                <p class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1">
+                                <p class="text-xs {{ $subClass }} flex items-center gap-1">
                                     <span>{{ $div->actual_start_at->format('g:ia') }}</span>
                                     @if ($showStartDiff)
-                                        <span class="{{ $startDiff > 0 ? 'text-amber-500 dark:text-amber-400' : 'text-green-600 dark:text-green-400' }}">
+                                        <span class="{{ $startDiff > 0 ? 'text-amber-500 dark:text-amber-400' : 'font-semibold text-green-700 dark:text-green-300' }}">
                                             ({{ $startDiff > 0 ? '+' : '' }}{{ $startDiff }})
                                         </span>
                                     @endif
                                     @if ($actualDurStr)
                                         <span class="ml-1">{{ $actualDurStr }}</span>
                                         @if ($showDurationDiff)
-                                            <span class="{{ $durationDiff > 0 ? 'text-amber-500 dark:text-amber-400' : 'text-green-600 dark:text-green-400' }}">
+                                            <span class="{{ $durationDiff > 0 ? 'text-amber-500 dark:text-amber-400' : 'font-semibold text-green-700 dark:text-green-300' }}">
                                                 ({{ $durationDiff > 0 ? '+' : '' }}{{ $durationDiff }})
                                             </span>
                                         @endif
                                     @endif
                                 </p>
                             @elseif ($div->planned_start_at)
-                                <p class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1">
+                                <p class="text-xs {{ $subClass }} flex items-center gap-1">
                                     <span>{{ $div->planned_start_at->format('g:ia') }}</span>
                                     @if ($item->planned_seconds)
                                         <span class="ml-1">{{ $fmtDuration($item->planned_seconds) }}</span>
@@ -223,7 +225,7 @@
                                     <span><span class="hidden sm:inline">&middot; </span>{{ $item->competitors_count }} competing</span>
                                 @endif
                                 @if ($inProgress && $item->division->scoring_count > 0)
-                                    <span class="text-amber-600 dark:text-amber-400"><span class="hidden sm:inline">&middot; </span>{{ $item->division->scoring_count }}/{{ $item->competitors_count }} scored</span>
+                                    <span class="font-semibold text-amber-800 dark:text-amber-300"><span class="hidden sm:inline">&middot; </span>{{ $item->division->scoring_count }}/{{ $item->competitors_count }} scored</span>
                                 @endif
                             </span>
                         @endif
@@ -232,7 +234,7 @@
                             @if ($item->top_results->isNotEmpty())
                                 <div class="flex flex-col gap-0.5 text-right">
                                     @foreach ($item->top_results as $r)
-                                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate max-w-[140px]">
+                                        <p class="text-xs {{ $subClass }} truncate max-w-[140px]">
                                             @switch($r->placement)
                                                 @case(1) 🥇 @break
                                                 @case(2) 🥈 @break
@@ -243,11 +245,11 @@
                                     @endforeach
                                 </div>
                             @endif
-                            <x-heroicon-m-check-circle class="w-5 h-5 text-success-500" />
+                            <x-heroicon-m-check-circle class="w-6 h-6 text-success-600 dark:text-success-400" />
                         @elseif ($item->locked_by_other)
                             <x-heroicon-m-lock-closed class="w-4 h-4 text-amber-500 dark:text-amber-400" title="{{ $item->locked_by_other }} is scoring" />
                         @elseif ($inProgress)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">In progress</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-300 text-amber-950 dark:bg-amber-400 dark:text-amber-950">In progress</span>
                         @else
                             <x-heroicon-m-chevron-right wire:loading.remove wire:target="navigateToDivision({{ $div->id }})" class="w-4 h-4 text-gray-400" />
                             <svg wire:loading wire:target="navigateToDivision({{ $div->id }})" class="animate-spin w-4 h-4 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">

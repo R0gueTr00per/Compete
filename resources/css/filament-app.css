@@ -87,12 +87,12 @@
 .accent-gray,
 .accent-violet { border-left-width: 4px !important; border-left-style: solid !important; }
 
-.accent-green  { border-left-color: #4ade80 !important; } /* green-400  */
-.accent-amber  { border-left-color: #fbbf24 !important; } /* amber-400  */
-.accent-blue   { border-left-color: #60a5fa !important; } /* blue-400   */
-.accent-red    { border-left-color: #f87171 !important; } /* red-400    */
-.accent-gray   { border-left-color: #d1d5db !important; } /* gray-300   */
-.accent-violet { border-left-color: #a78bfa !important; } /* violet-400 */
+.accent-green  { border-left-color: #16a34a !important; } /* green-600  */
+.accent-amber  { border-left-color: #d97706 !important; } /* amber-600  */
+.accent-blue   { border-left-color: #2563eb !important; } /* blue-600   */
+.accent-red    { border-left-color: #dc2626 !important; } /* red-600    */
+.accent-gray   { border-left-color: #a1a1aa !important; } /* zinc-400   */
+.accent-violet { border-left-color: #7c3aed !important; } /* violet-600 */
 
 .dark .accent-green  { border-left-color: #22c55e !important; } /* green-500  */
 .dark .accent-amber  { border-left-color: #f59e0b !important; } /* amber-500  */
@@ -102,6 +102,38 @@
 .dark .accent-violet { border-left-color: #8b5cf6 !important; } /* violet-500 */
 
 
+/* ── Card glow: colour follows the left accent ── */
+.accent-green  { --glow: 34 197 94; }
+.accent-amber  { --glow: 245 158 11; }
+.accent-blue   { --glow: 59 130 246; }
+.accent-violet { --glow: 139 92 246; }
+.card-glow              { box-shadow: 0 0 10px 0 rgb(var(--glow, 113 113 122) / 0.14); }
+.dark .card-glow        { box-shadow: 0 0 10px 0 rgb(var(--glow, 113 113 122) / 0.20); }
+.card-glow-strong       { box-shadow: 0 0 22px 2px rgb(var(--glow, 113 113 122) / 0.28); }
+.dark .card-glow-strong { box-shadow: 0 0 22px 2px rgb(var(--glow, 113 113 122) / 0.40); }
+
+/* ── Competition stage tracker ── */
+.stage-current       { background: var(--primary-700); color: #fff; }
+.stage-done          { background: #e2e8f0; color: #334155; }
+.stage-future        { background: #f4f4f5; color: #5b6472; }
+.dark .stage-done    { background: #34343a; color: #d4d4d8; }
+.dark .stage-future  { background: #232327; color: #9d9da8; }
+
+/* Primary "next step" button: solid colour with readable text */
+.btn-spotlight .fi-btn       { background-color: var(--primary-700) !important; color: #fff !important; }
+.btn-spotlight .fi-btn:hover { background-color: var(--primary-800) !important; }
+.btn-spotlight .fi-btn .fi-icon { color: #fff !important; }
+
+/* Money owing: bright amber with dark text in both modes */
+.fi-btn.btn-owed       { background-color: #fbbf24 !important; color: #1c1303 !important; font-weight: 700; }
+.fi-btn.btn-owed:hover { background-color: #f59e0b !important; }
+.fi-btn.btn-owed .fi-icon { color: #1c1303 !important; }
+
+/* ── Sidebar readability ── */
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn > .fi-icon { color: #5d6575; }
+.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn > .fi-icon { color: #a8a8b2; }
+.fi-sidebar-nav-groups > .fi-sidebar-group + .fi-sidebar-group { border-top: 1px solid var(--app-card-border); padding-top: 0.75rem; }
+
 /* ── Progress bar count-up ── */
 @keyframes progress-enter {
     from { opacity: 0; transform: scaleX(0); transform-origin: left; }
@@ -110,7 +142,7 @@
 
 /* ── Competition panel headers ── */
 /* bg-primary-50 opacity modifiers don't work with OKLCH vars; direct CSS for dark mode */
-.dark .comp-panel-hdr { background-color: rgb(55 65 81); } /* gray-700 */
+.dark .comp-panel-hdr { background-color: rgb(63 63 70); } /* zinc-700 */
 
 /* ── Chevron status tracker (org-admin dashboard) ── */
 @keyframes chevron-pulse {
@@ -131,7 +163,7 @@
 .chevron-first  { clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%); }
 .chevron-middle { clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 0 100%, 11px 50%); }
 .chevron-last   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 11px 50%); }
-.chevron-pulse-active  { animation: chevron-pulse 2.5s ease-in-out infinite; }
+.dark .chevron-pulse-active { animation: chevron-pulse 2.5s ease-in-out infinite; }
 .chevron-bounce        { animation: chevron-activate 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both !important; }
 .chevron-entering      { animation: chevron-enter 850ms ease-out both; }
 .chevron-partial-left  { clip-path: polygon(0 0, 100% 50%, 0 100%); }

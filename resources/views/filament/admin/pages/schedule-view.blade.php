@@ -79,9 +79,9 @@
                                 @foreach ($divisions[$location] as $div)
                                     @php
                                         $cardClass = match(true) {
-                                            $div->status === 'complete'              => 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700',
+                                            $div->status === 'complete'              => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
                                             $div->active_enrolment_events_count >= 2 => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-300 dark:border-indigo-700',
-                                            $div->location_label !== null           => 'bg-amber-100 dark:bg-amber-900/40 border-amber-300 dark:border-amber-700',
+                                            $div->location_label !== null           => 'bg-amber-200 dark:bg-amber-800/60 border-amber-600 dark:border-amber-500',
                                             default                                 => 'bg-white dark:bg-slate-800 border-gray-300 dark:border-slate-600',
                                         };
                                     @endphp
@@ -133,9 +133,9 @@
                                     @foreach ($divisions[$location] as $div)
                                         @php
                                             $cardClass = match(true) {
-                                                $div->status === 'complete'              => 'bg-green-100 dark:bg-green-900/40 border-green-300 dark:border-green-700',
+                                                $div->status === 'complete'              => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
                                                 $div->active_enrolment_events_count >= 2 => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-300 dark:border-indigo-700',
-                                                $div->location_label !== null           => 'bg-amber-100 dark:bg-amber-900/40 border-amber-300 dark:border-amber-700',
+                                                $div->location_label !== null           => 'bg-amber-200 dark:bg-amber-800/60 border-amber-600 dark:border-amber-500',
                                                 default                                 => 'bg-white dark:bg-slate-800 border-gray-300 dark:border-slate-600',
                                             };
                                         @endphp

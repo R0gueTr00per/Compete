@@ -1,7 +1,7 @@
 <div id="kompetic-wordmark"
      style="position:fixed;bottom:0;left:0;right:0;z-index:0;pointer-events:none;user-select:none;overflow:hidden;padding:0.4rem 1rem;">
     <svg viewBox="0 0 100 22" xmlns="http://www.w3.org/2000/svg"
-         width="100%" style="display:block;opacity:0.02;">
+         width="100%" style="display:block;opacity:0.012;">
         <text x="0" y="18" font-size="18" font-weight="700"
               textLength="100" lengthAdjust="spacingAndGlyphs"
               fill="currentColor">Kompetic</text>

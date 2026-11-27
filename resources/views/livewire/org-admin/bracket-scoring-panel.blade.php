@@ -230,7 +230,7 @@
                         @endphp
                         <div class="rounded-lg border border-l-4 px-3 py-2 text-sm
                             {{ ! $pending
-                                ? 'border-success-200 dark:border-success-800 bg-success-50 dark:bg-success-900/20 border-l-success-500 dark:border-l-success-500'
+                                ? 'border-success-500 dark:border-success-500 bg-success-100 dark:bg-success-800/40 border-l-success-600 dark:border-l-success-500'
                                 : ($isWaiting
                                     ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 border-l-amber-400 dark:border-l-amber-500 opacity-50'
                                     : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 border-l-blue-400 dark:border-l-blue-500') }}">

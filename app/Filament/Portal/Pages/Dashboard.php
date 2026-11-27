@@ -148,7 +148,8 @@ class Dashboard extends BaseDashboard
                 ->label(tenant_money($outstanding) . ' outstanding')
                 ->icon('heroicon-o-banknotes')
                 ->url(AccountPage::getUrl())
-                ->color('warning');
+                ->color('warning')
+                ->extraAttributes(['class' => 'btn-owed']);
         } else {
             $actions[] = Action::make('account_balance')
                 ->label('Account')
