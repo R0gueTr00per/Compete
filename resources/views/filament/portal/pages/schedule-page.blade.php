@@ -224,6 +224,9 @@
             {{-- Legend --}}
             <div class="mb-3 flex flex-wrap gap-4 text-xs text-gray-600 dark:text-gray-400">
                 <span class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-sm inline-block bg-amber-200 dark:bg-amber-800/60 border border-amber-600 dark:border-amber-400"></span> In progress
+                </span>
+                <span class="flex items-center gap-1.5">
                     <span class="w-2.5 h-2.5 rounded-sm inline-block bg-green-100 dark:bg-green-900/40 border border-green-300 dark:border-green-700"></span> Complete
                 </span>
                 <span class="flex items-center gap-1.5">
@@ -284,9 +287,11 @@
                                                     @php
                                                         $div = $row['div'];
                                                         $isMyDiv = in_array($div->id, $myDivisionIds);
-                                                        $cardBg  = $div->status === 'complete'
-                                                            ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
-                                                            : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
+                                                        $cardBg  = match (true) {
+                                                            $div->in_progress           => 'bg-amber-200 dark:bg-amber-800/60 border-2 border-amber-600 dark:border-amber-400',
+                                                            $div->status === 'complete' => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
+                                                            default                     => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700',
+                                                        };
                                                         if ($isMyDiv) $cardBg .= ' ring-2 ring-gray-800 dark:ring-white';
                                                     @endphp
                                                     <button
@@ -301,6 +306,8 @@
                                                                 <svg class="flex-none h-2.5 w-2.5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                                                 </svg>
+                                                            @elseif ($div->in_progress)
+                                                                <span class="flex-none h-2.5 w-2.5 rounded-full bg-amber-700 dark:bg-amber-300 animate-pulse" role="img" aria-label="In progress"></span>
                                                             @elseif ($div->planned_start_at)
                                                                 <span class="text-gray-400 leading-none tabular-nums" style="font-size:9px">{{ tenant_time($div->planned_start_at) }}</span>
                                                             @endif
@@ -322,9 +329,11 @@
                                             @php
                                                 $div = $row['div'];
                                                 $isMyDiv = in_array($div->id, $myDivisionIds);
-                                                $cardBg  = $div->status === 'complete'
-                                                    ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
-                                                    : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
+                                                $cardBg  = match (true) {
+                                                    $div->in_progress           => 'bg-amber-200 dark:bg-amber-800/60 border-2 border-amber-600 dark:border-amber-400',
+                                                    $div->status === 'complete' => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
+                                                    default                     => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700',
+                                                };
                                                 if ($isMyDiv) $cardBg .= ' ring-2 ring-gray-800 dark:ring-white';
                                             @endphp
                                             <button
@@ -339,6 +348,8 @@
                                                         <svg class="flex-none h-2.5 w-2.5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                                         </svg>
+                                                    @elseif ($div->in_progress)
+                                                        <span class="flex-none h-2.5 w-2.5 rounded-full bg-amber-700 dark:bg-amber-300 animate-pulse" role="img" aria-label="In progress"></span>
                                                     @elseif ($div->planned_start_at)
                                                         <span class="text-gray-400 leading-none tabular-nums" style="font-size:9px">{{ tenant_time($div->planned_start_at) }}</span>
                                                     @endif
@@ -402,6 +413,9 @@
                                                 <span class="inline-block rounded px-1 py-0.5 text-xs font-medium {{ $driftCls }}">{{ $driftLabel }}</span>
                                             @endif
                                         </div>
+                                    @endif
+                                    @if ($div->in_progress)
+                                        <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-800 text-white">In progress</span>
                                     @endif
                                     @if (in_array($div->id, $myDivisionIds))
                                         <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-800 text-white dark:bg-white dark:text-gray-900">Registered</span>
@@ -495,9 +509,11 @@
                                                     @php
                                                         $div = $row['div'];
                                                         $isMyDiv   = in_array($div->id, $myDivisionIds);
-                                                        $cardClass = $div->status === 'complete'
-                                                            ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
-                                                            : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
+                                                        $cardClass = match (true) {
+                                                            $div->in_progress           => 'bg-amber-200 dark:bg-amber-800/60 border-2 border-amber-600 dark:border-amber-400',
+                                                            $div->status === 'complete' => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
+                                                            default                     => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700',
+                                                        };
                                                         if ($isMyDiv) $cardClass .= ' ring-2 ring-gray-800 dark:ring-white';
                                                     @endphp
                                                     <div class="rounded-md border px-3 py-2 shadow-sm {{ $cardClass }}">
@@ -529,6 +545,9 @@
                                                         </div>
                                                         <div class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">{{ $div->competitionEvent->name }}</div>
                                                         <div class="text-xs font-medium text-gray-800 dark:text-gray-200 mt-0.5">{{ $div->label }}</div>
+                                                        @if ($div->in_progress)
+                                                            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-800 text-white">In progress</span>
+                                                        @endif
                                                         @if ($div->status === 'complete')
                                                             @php
                                                                 $placements = $div->activeEnrolmentEvents
@@ -565,9 +584,11 @@
                                             @php
                                                 $div = $row['div'];
                                                 $isMyDiv   = in_array($div->id, $myDivisionIds);
-                                                $cardClass = $div->status === 'complete'
-                                                    ? 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500'
-                                                    : 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700';
+                                                $cardClass = match (true) {
+                                                    $div->in_progress           => 'bg-amber-200 dark:bg-amber-800/60 border-2 border-amber-600 dark:border-amber-400',
+                                                    $div->status === 'complete' => 'bg-green-200 dark:bg-green-800/60 border-green-600 dark:border-green-500',
+                                                    default                     => 'bg-indigo-100 dark:bg-indigo-900/40 border-indigo-200 dark:border-indigo-700',
+                                                };
                                                 if ($isMyDiv) $cardClass .= ' ring-2 ring-gray-800 dark:ring-white';
                                             @endphp
                                             <div class="rounded-md border px-3 py-2 shadow-sm {{ $cardClass }}">
@@ -599,6 +620,9 @@
                                                 </div>
                                                 <div class="text-xs text-gray-600 dark:text-gray-300 mt-0.5">{{ $div->competitionEvent->name }}</div>
                                                 <div class="text-xs font-medium text-gray-800 dark:text-gray-200 mt-0.5">{{ $div->label }}</div>
+                                                @if ($div->in_progress)
+                                                    <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-800 text-white">In progress</span>
+                                                @endif
                                                 @if ($div->status === 'complete')
                                                     @php
                                                         $placements = $div->activeEnrolmentEvents

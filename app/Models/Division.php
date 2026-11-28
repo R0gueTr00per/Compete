@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -101,6 +102,39 @@ class Division extends Model
                 }
             }
         });
+    }
+
+    /** Loads the signals read by the in_progress attribute. */
+    public function scopeWithProgressSignals(Builder $query): void
+    {
+        $query
+            ->withCount([
+                'enrolmentEvents as absent_count'  => fn ($q) => $q->where('removed', true),
+                'enrolmentEvents as scoring_count' => fn ($q) => $q->where('removed', false)->whereHas('result', fn ($q2) =>
+                    $q2->where(fn ($q3) => $q3
+                        ->whereNotNull('total_score')
+                        ->orWhereNotNull('win_loss')
+                        ->orWhere('disqualified', true)
+                        ->orWhere('forfeited', true)
+                    )
+                ),
+            ])
+            // A bracket counts once a real match is recorded: not just generated, and not a bye
+            ->withExists(['roundRobinMatches as has_played_match' => fn ($q) =>
+                $q->whereNotNull('home_result')->whereNotNull('away_enrolment_event_id')
+            ]);
+    }
+
+    // Same signals as the scoring screen, so both agree on what is under way.
+    // Query with withProgressSignals() first.
+    public function getInProgressAttribute(): bool
+    {
+        return ! in_array($this->status, ['complete', 'cancelled'])
+            && ($this->status === 'running'
+                || $this->absent_count > 0
+                || $this->scoring_count > 0
+                || $this->has_played_match
+                || ($this->actual_start_at && ! $this->actual_end_at));
     }
 
     public function getFullLabelAttribute(): string

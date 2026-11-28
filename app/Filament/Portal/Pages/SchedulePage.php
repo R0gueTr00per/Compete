@@ -100,6 +100,7 @@ class SchedulePage extends Page
                 'activeEnrolmentEvents.enrolment.competitor',
             ])
             ->withCount('activeEnrolmentEvents')
+            ->withProgressSignals()
             ->whereNotIn('status', ['combined'])
             ->whereNotNull('location_label')
             ->orderBy('running_order')
