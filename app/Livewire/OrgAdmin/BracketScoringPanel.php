@@ -58,6 +58,10 @@ class BracketScoringPanel extends Component
         ]);
     }
 
+    // Penalties are saved by the parent panel; receiving this redraws the panel
+    #[On('penalties-changed')]
+    public function onPenaltiesChanged(int $divisionId): void {}
+
     // ─── Rollcall event ──────────────────────────────────────────────────────
 
     #[On('rollcall-completed')]

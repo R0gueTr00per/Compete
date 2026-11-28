@@ -15,7 +15,7 @@
                 <p class="text-sm text-gray-600 dark:text-gray-300 mb-5">The round timer is running or paused. Save the score now and end the round?</p>
                 <div class="flex gap-3 justify-end">
                     <x-filament::button color="gray" size="sm" @click="cancel()">Cancel</x-filament::button>
-                    <x-filament::button color="success" size="sm" @click="confirm()">Save score</x-filament::button>
+                    <x-filament::button color="success" size="lg" class="btn-save px-6" @click="confirm()">Save score</x-filament::button>
                 </div>
             </div>
         </div>
@@ -191,7 +191,11 @@
         }
     @endphp
 
-    @php $rowsByEeId = $rows->keyBy(fn($r) => $r->ee->id); @endphp
+    @php
+        $rowsByEeId  = $rows->keyBy(fn($r) => $r->ee->id);
+        $nextPicked  = false; // the first playable match starts as current
+    @endphp
+    <div class="score-set" x-data="{ picked: null }">
     @foreach ($displaySections as $displaySection)
         @php
             $displayBracketKey = $displaySection['key'];
@@ -217,7 +221,7 @@
                     </p>
                 @endif
 
-                <div class="space-y-1.5">
+                <div class="space-y-2.5">
                     @foreach ($visibleMatches as $match)
 
                         @php
@@ -228,12 +232,17 @@
                             $homeResult = ($rowsByEeId[$match->home_id] ?? null)?->result;
                             $awayResult = ($rowsByEeId[$match->away_id] ?? null)?->result;
                         @endphp
-                        <div class="rounded-lg border border-l-4 px-3 py-2 text-sm
-                            {{ ! $pending
-                                ? 'border-success-500 dark:border-success-500 bg-success-100 dark:bg-success-800/40 border-l-success-600 dark:border-l-success-500'
-                                : ($isWaiting
-                                    ? 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 border-l-amber-400 dark:border-l-amber-500 opacity-50'
-                                    : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 border-l-blue-400 dark:border-l-blue-500') }}">
+                        @php
+                            $isNext     = $pending && ! $isWaiting && ! $isReadOnly && ! $nextPicked;
+                            $nextPicked = $nextPicked || $isNext;
+                            $matchClass = ! $pending
+                                ? 'row-done'
+                                : ($isWaiting || $isReadOnly
+                                    ? 'row-waiting opacity-60'
+                                    : 'row-waiting row-open' . ($isNext ? ' is-next' : ''));
+                        @endphp
+                        <div tabindex="-1" x-on:pointerdown="picked = {{ $match->id }}" x-on:focusin="picked = {{ $match->id }}" :class="{ 'is-picked': picked === {{ $match->id }} }"
+                             class="row-box rounded-lg px-3 py-2 text-sm {{ $matchClass }}">
 
                             {{-- Names row --}}
                             <div class="flex items-start gap-2">
@@ -266,7 +275,7 @@
                                                         @if ($pType === 'forfeit' && $homeFlagged) @continue @endif
                                                         @if ($pType === 'dq' && $homeResult->forfeited) @continue @endif
                                                         <button type="button" wire:click="openPenaltyModal({{ $homeResult->id }}, '{{ $pType }}', {{ $match->id }})"
-                                                            class="px-1.5 py-0.5 rounded text-xs font-medium border {{ in_array($pType,['dq','forfeit']) ? 'border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400' : 'border-warning-300 dark:border-warning-700 bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-400' }} active:scale-95 transition-transform">
+                                                            class="px-1.5 py-0.5 rounded text-xs font-medium penalty-btn {{ in_array($pType, ['dq', 'forfeit']) ? 'is-severe' : 'is-warn' }} active:scale-95 transition-transform">
                                                             @if($pType==='warn'&&$bWC>0)Warn {{$bWC}}@else{{$this->getPenaltyLabel($pType)}}@endif
                                                         </button>
                                                     @endif
@@ -312,7 +321,7 @@
                                                         @if ($pType === 'forfeit' && $awayFlagged) @continue @endif
                                                         @if ($pType === 'dq' && $awayResult->forfeited) @continue @endif
                                                         <button type="button" wire:click="openPenaltyModal({{ $awayResult->id }}, '{{ $pType }}', {{ $match->id }})"
-                                                            class="px-1.5 py-0.5 rounded text-xs font-medium border {{ in_array($pType,['dq','forfeit']) ? 'border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400' : 'border-warning-300 dark:border-warning-700 bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-400' }} active:scale-95 transition-transform">
+                                                            class="px-1.5 py-0.5 rounded text-xs font-medium penalty-btn {{ in_array($pType, ['dq', 'forfeit']) ? 'is-severe' : 'is-warn' }} active:scale-95 transition-transform">
                                                             @if($pType==='warn'&&$bWC>0)Warn {{$bWC}}@else{{$this->getPenaltyLabel($pType)}}@endif
                                                         </button>
                                                     @endif
@@ -364,9 +373,9 @@
                                             </span>
                                         </div>
                                         <div class="flex items-center gap-1.5">
-                                            <x-filament::button size="sm" color="success" x-show="phase === 'idle'" @click="start()">▶ Start</x-filament::button>
+                                            <x-filament::button size="sm" color="gray" x-show="phase === 'idle'" @click="start()">▶︎ Start</x-filament::button>
                                             <x-filament::button size="sm" color="warning" x-show="phase === 'running' || phase === 'tb_running'" @click="pause()">⏸ Pause</x-filament::button>
-                                            <x-filament::button size="sm" color="success" x-show="phase === 'paused' || phase === 'tb_paused'" @click="resume()">▶ Resume</x-filament::button>
+                                            <x-filament::button size="sm" color="gray" x-show="phase === 'paused' || phase === 'tb_paused'" @click="resume()">▶︎ Resume</x-filament::button>
                                             @if ($tbDuration)
                                                 <x-filament::button size="sm" color="warning" x-show="sdNeeded" @click="startTiebreaker()" x-text="tbMode === 'overtime' ? (overtimeRound >= 1 ? '⚡ OT ' + (overtimeRound + 1) : '⚡ Overtime') : '⚡ Sudden Death'"></x-filament::button>
                                             @endif
@@ -381,7 +390,7 @@
                                 @if ($isScored)
                                     @if ($match->home_id && $match->away_id)
                                         {{-- Mobile: per-competitor rows with increment buttons --}}
-                                        <div class="sm:hidden mt-2 space-y-3"
+                                        <div class="sm:hidden mt-2 space-y-2"
                                              x-data="{
                                                  homeHistory: [],
                                                  awayHistory: [],
@@ -410,77 +419,83 @@
                                                      $wire.set('bracketScoreInput.{{ $match->id }}.' + side, total > 0 ? total : null, false);
                                                  }
                                              }">
-                                            <div class="space-y-1">
-                                                <p class="text-xs text-gray-500 dark:text-gray-400 font-medium truncate">{{ $match->home_name }}</p>
-                                                <div class="text-3xl font-bold leading-none py-1 transition-colors"
+                                            {{-- Name and buttons on the left, large score on the right --}}
+                                            <div class="flex items-center gap-3 border-t border-gray-300 dark:border-white/10 pt-2">
+                                                <div class="min-w-0 flex-1 space-y-1.5">
+                                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium truncate">{{ $match->home_name }}</p>
+                                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                                        <button type="button"
+                                                            x-on:click="undoScore('home')"
+                                                            x-bind:disabled="homeHistory.length === 0 || sdLocked"
+                                                            x-bind:class="(homeHistory.length === 0 || sdLocked) ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
+                                                            class="h-9 w-9 flex items-center justify-center rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition-transform"><x-heroicon-m-arrow-uturn-left class="w-4 h-4" /></button>
+                                                        @foreach ($incrementButtons as $btn)
+                                                            <button type="button"
+                                                            x-on:click="addScore('home', {{ $btn }})"
+                                                            x-bind:class="sdLocked ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
+                                                            class="h-9 px-3 flex items-center justify-center rounded bg-primary-600 dark:bg-primary-500 text-white font-semibold shadow-sm transition-transform">
+                                                            +{{ $btn }}
+                                                        </button>
+                                                        @endforeach
+                                                        @if ($homeResult && ! $isReadOnly && ! $dqViaPenalties && ! $homeResult->forfeited)
+                                                            <button type="button"
+                                                            class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
+                                                            wire:click="toggleDisqualify({{ $homeResult->id }})"
+                                                            @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
+                                                            {{ $homeResult->disqualified ? 'Un-DQ' : 'DQ' }}
+                                                        </button>
+                                                        @endif
+                                                        @if (! $isReadOnly)
+                                                            <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="win-pulse">
+                                                                <x-filament::button size="xs" color="success"
+                                                                @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'home')">Win</x-filament::button>
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="shrink-0 text-right text-[4.5rem] font-extrabold leading-none tracking-tight tabular-nums transition-colors"
                                                      :class="homeHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'"
                                                      x-text="homeHistory.reduce((s,v)=>s+v,0)"></div>
-                                                <div class="flex items-center gap-1.5 flex-wrap">
-                                                    <button type="button"
-                                                        x-on:click="undoScore('home')"
-                                                        x-bind:disabled="homeHistory.length === 0 || sdLocked"
-                                                        x-bind:class="(homeHistory.length === 0 || sdLocked) ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
-                                                        class="h-9 w-9 flex items-center justify-center rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition-transform"><x-heroicon-m-arrow-uturn-left class="w-4 h-4" /></button>
-                                                    @foreach ($incrementButtons as $btn)
-                                                        <button type="button"
-                                                        x-on:click="addScore('home', {{ $btn }})"
-                                                        x-bind:class="sdLocked ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
-                                                        class="h-9 px-3 flex items-center justify-center rounded bg-primary-600 dark:bg-primary-500 text-white font-semibold shadow-sm transition-transform">
-                                                        +{{ $btn }}
-                                                    </button>
-                                                    @endforeach
-                                                    @if ($homeResult && ! $isReadOnly && ! $dqViaPenalties && ! $homeResult->forfeited)
-                                                        <x-filament::button size="xs"
-                                                        color="{{ $homeResult->disqualified ? 'gray' : 'danger' }}"
-                                                        wire:click="toggleDisqualify({{ $homeResult->id }})"
-                                                        @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
-                                                        {{ $homeResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
-                                                    @endif
-                                                    @if (! $isReadOnly)
-                                                        <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}">
-                                                            <x-filament::button size="xs" color="success"
-                                                            @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'home')">Win</x-filament::button>
-                                                        </span>
-                                                    @endif
-                                                </div>
                                             </div>
-                                            <div class="space-y-1">
-                                                <p class="text-xs text-gray-500 dark:text-gray-400 font-medium truncate">{{ $match->away_name }}</p>
-                                                <div class="text-3xl font-bold leading-none py-1 transition-colors"
+                                            {{-- Name and buttons on the left, large score on the right --}}
+                                            <div class="flex items-center gap-3 border-t border-gray-300 dark:border-white/10 pt-2">
+                                                <div class="min-w-0 flex-1 space-y-1.5">
+                                                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium truncate">{{ $match->away_name }}</p>
+                                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                                        <button type="button"
+                                                            x-on:click="undoScore('away')"
+                                                            x-bind:disabled="awayHistory.length === 0 || sdLocked"
+                                                            x-bind:class="(awayHistory.length === 0 || sdLocked) ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
+                                                            class="h-9 w-9 flex items-center justify-center rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition-transform"><x-heroicon-m-arrow-uturn-left class="w-4 h-4" /></button>
+                                                        @foreach ($incrementButtons as $btn)
+                                                            <button type="button"
+                                                            x-on:click="addScore('away', {{ $btn }})"
+                                                            x-bind:class="sdLocked ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
+                                                            class="h-9 px-3 flex items-center justify-center rounded bg-primary-600 dark:bg-primary-500 text-white font-semibold shadow-sm transition-transform">
+                                                            +{{ $btn }}
+                                                        </button>
+                                                        @endforeach
+                                                        @if ($awayResult && ! $isReadOnly && ! $dqViaPenalties && ! $awayResult->forfeited)
+                                                            <button type="button"
+                                                            class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
+                                                            wire:click="toggleDisqualify({{ $awayResult->id }})"
+                                                            @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
+                                                            {{ $awayResult->disqualified ? 'Un-DQ' : 'DQ' }}
+                                                        </button>
+                                                        @endif
+                                                        @if (! $isReadOnly)
+                                                            <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="win-pulse">
+                                                                <x-filament::button size="xs" color="success"
+                                                                @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'away')">Win</x-filament::button>
+                                                            </span>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div class="shrink-0 text-right text-[4.5rem] font-extrabold leading-none tracking-tight tabular-nums transition-colors"
                                                      :class="awayHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'"
                                                      x-text="awayHistory.reduce((s,v)=>s+v,0)"></div>
-                                                <div class="flex items-center gap-1.5 flex-wrap">
-                                                    <button type="button"
-                                                        x-on:click="undoScore('away')"
-                                                        x-bind:disabled="awayHistory.length === 0 || sdLocked"
-                                                        x-bind:class="(awayHistory.length === 0 || sdLocked) ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
-                                                        class="h-9 w-9 flex items-center justify-center rounded border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium transition-transform"><x-heroicon-m-arrow-uturn-left class="w-4 h-4" /></button>
-                                                    @foreach ($incrementButtons as $btn)
-                                                        <button type="button"
-                                                        x-on:click="addScore('away', {{ $btn }})"
-                                                        x-bind:class="sdLocked ? 'opacity-40 cursor-not-allowed' : 'active:scale-95'"
-                                                        class="h-9 px-3 flex items-center justify-center rounded bg-primary-600 dark:bg-primary-500 text-white font-semibold shadow-sm transition-transform">
-                                                        +{{ $btn }}
-                                                    </button>
-                                                    @endforeach
-                                                    @if ($awayResult && ! $isReadOnly && ! $dqViaPenalties && ! $awayResult->forfeited)
-                                                        <x-filament::button size="xs"
-                                                        color="{{ $awayResult->disqualified ? 'gray' : 'danger' }}"
-                                                        wire:click="toggleDisqualify({{ $awayResult->id }})"
-                                                        @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
-                                                        {{ $awayResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
-                                                    @endif
-                                                    @if (! $isReadOnly)
-                                                        <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}">
-                                                            <x-filament::button size="xs" color="success"
-                                                            @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'away')">Win</x-filament::button>
-                                                        </span>
-                                                    @endif
-                                                </div>
                                             </div>
-                                            <x-filament::button color="success" class="w-full"
+                                            <x-filament::button color="success" size="xl" class="btn-save w-full"
                                                 @click="$store.roundTimer.active && $store.roundTimer.matchId === {{ $match->id }} ? $dispatch('save-confirm', { matchId: {{ $match->id }} }) : $wire.recordBracketScore({{ $match->id }})">Save</x-filament::button>
                                         </div>
                                         {{-- Desktop: stacked columns --}}
@@ -514,9 +529,10 @@
                                                  }
                                              }">
                                             <div class="flex-1 flex flex-col items-end gap-1">
-                                                <div class="text-3xl font-bold leading-none transition-colors"
-                                                     :class="homeHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'"
-                                                     x-text="homeHistory.reduce((s,v)=>s+v,0)"></div>
+                                                <div class="score-slot {{ $roundDuration ? 'has-timer' : '' }} text-3xl font-bold leading-none transition-colors"
+                                                     :class="homeHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'">
+                                                         <span class="score-digits" x-text="homeHistory.reduce((s,v)=>s+v,0)"></span>
+                                                     </div>
                                                 <div class="flex items-center gap-1.5 flex-wrap">
                                                     <button type="button"
                                                         x-on:click="undoScore('home')"
@@ -532,26 +548,27 @@
                                                     </button>
                                                     @endforeach
                                                     @if ($homeResult && ! $isReadOnly && ! $dqViaPenalties && ! $homeResult->forfeited)
-                                                        <x-filament::button size="xs"
-                                                        color="{{ $homeResult->disqualified ? 'gray' : 'danger' }}"
+                                                        <button type="button"
+                                                        class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                                         wire:click="toggleDisqualify({{ $homeResult->id }})"
                                                         @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
                                                         {{ $homeResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
+                                                    </button>
                                                     @endif
                                                 </div>
                                                 @if (! $isReadOnly)
-                                                    <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="block">
+                                                    <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="win-pulse block">
                                                         <x-filament::button size="xs" color="success"
                                                         @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'home')">← Win</x-filament::button>
                                                     </span>
                                                 @endif
                                             </div>
-                                            <span class="text-sm text-gray-400 shrink-0 mt-2">—</span>
+                                            <span class="score-sep {{ $roundDuration ? 'has-timer' : '' }} text-sm text-gray-400 shrink-0 mt-2">—</span>
                                             <div class="flex-1 flex flex-col items-start gap-1">
-                                                <div class="text-3xl font-bold leading-none transition-colors"
-                                                     :class="awayHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'"
-                                                     x-text="awayHistory.reduce((s,v)=>s+v,0)"></div>
+                                                <div class="score-slot {{ $roundDuration ? 'has-timer' : '' }} text-3xl font-bold leading-none transition-colors"
+                                                     :class="awayHistory.reduce((s,v)=>s+v,0) >= {{ $targetScore ?? 99999 }} ? 'text-green-600 dark:text-green-400 winner-halo' : 'text-gray-900 dark:text-white'">
+                                                         <span class="score-digits" x-text="awayHistory.reduce((s,v)=>s+v,0)"></span>
+                                                     </div>
                                                 <div class="flex items-center gap-1.5 flex-wrap">
                                                     <button type="button"
                                                         x-on:click="undoScore('away')"
@@ -567,22 +584,22 @@
                                                     </button>
                                                     @endforeach
                                                     @if ($awayResult && ! $isReadOnly && ! $dqViaPenalties && ! $awayResult->forfeited)
-                                                        <x-filament::button size="xs"
-                                                        color="{{ $awayResult->disqualified ? 'gray' : 'danger' }}"
+                                                        <button type="button"
+                                                        class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                                         wire:click="toggleDisqualify({{ $awayResult->id }})"
                                                         @click="if ($store.roundTimer.running && $store.roundTimer.matchId === {{ $match->id }}) $dispatch('timer-pause', { matchId: {{ $match->id }} })">
                                                         {{ $awayResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
+                                                    </button>
                                                     @endif
                                                 </div>
                                                 @if (! $isReadOnly)
-                                                    <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="block">
+                                                    <span x-data x-show="$store.roundTimer.sdActive && $store.roundTimer.matchId === {{ $match->id }}" class="win-pulse block">
                                                         <x-filament::button size="xs" color="success"
                                                         @click="window.dispatchEvent(new CustomEvent('timer-reset',{detail:{matchId:{{$match->id}}}}));$wire.declareBracketWinner({{$match->id}},'away')">Win →</x-filament::button>
                                                     </span>
                                                 @endif
                                             </div>
-                                            <x-filament::button size="xs" color="success" class="shrink-0 self-end"
+                                            <x-filament::button color="success" size="lg" class="btn-save shrink-0 self-end px-6"
                                                 @click="$store.roundTimer.active && $store.roundTimer.matchId === {{ $match->id }} ? $dispatch('save-confirm', { matchId: {{ $match->id }} }) : $wire.recordBracketScore({{ $match->id }})">Save</x-filament::button>
                                         </div>
                                     @endif
@@ -591,11 +608,11 @@
                                         <div class="mt-2 flex flex-wrap justify-center gap-2">
                                             @if ($homeResult && ! $isReadOnly)
                                                 @if (! $dqViaPenalties)
-                                                    <x-filament::button size="xs"
-                                                        color="{{ $homeResult->disqualified ? 'gray' : 'danger' }}"
+                                                    <button type="button"
+                                                        class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                                         wire:click="toggleDisqualify({{ $homeResult->id }})">
                                                         {{ $homeResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
+                                                    </button>
                                                 @endif
                                             @endif
                                             <x-filament::button size="xs" color="success"
@@ -608,11 +625,11 @@
                                             </x-filament::button>
                                             @if ($awayResult && ! $isReadOnly)
                                                 @if (! $dqViaPenalties)
-                                                    <x-filament::button size="xs"
-                                                        color="{{ $awayResult->disqualified ? 'gray' : 'danger' }}"
+                                                    <button type="button"
+                                                        class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                                         wire:click="toggleDisqualify({{ $awayResult->id }})">
                                                         {{ $awayResult->disqualified ? 'Un-DQ' : 'DQ' }}
-                                                    </x-filament::button>
+                                                    </button>
                                                 @endif
                                             @endif
                                         </div>
@@ -640,6 +657,7 @@
         @endforeach
         </div>{{-- end section wire:key --}}
     @endforeach
+    </div>{{-- /score-set --}}
 
     {{-- Bracket results summary --}}
     @php

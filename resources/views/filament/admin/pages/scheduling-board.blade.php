@@ -753,7 +753,7 @@
 
         /* Column container backgrounds */
         .sched-col-bg          { background-color: #f9fafb; }
-        .dark .sched-col-bg    { background-color: rgba(39,39,42,0.5); }
+        .dark .sched-col-bg    { background-color: rgba(29,34,42,0.5); }
 
         /* Card status colours — light mode */
         .sched-complete { background-color: #bbf7d0; border-color: #9ca3af; }
@@ -765,7 +765,7 @@
         .dark .sched-complete { background-color: rgba(20,83,45,0.45);  border-color: #166534; }
         .dark .sched-full     { background-color: rgba(30,27,81,0.55);  border-color: #3730a3; }
         .dark .sched-assigned { background-color: rgba(120,53,15,0.45); border-color: #b45309; }
-        .dark .sched-pending  { background-color: #27272a;              border-color: #374151; }
+        .dark .sched-pending  { background-color: #272e38;              border-color: #374151; }
 
         /* Secondary text */
         .sched-text-meta                 { color: #6b7280; }

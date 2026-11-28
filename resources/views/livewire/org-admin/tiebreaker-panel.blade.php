@@ -201,14 +201,14 @@
 
                                         <div class="pt-1">
                                             @if ($hasCategories)
-                                                <x-filament::button color="success" class="w-full"
+                                                <x-filament::button color="success" size="xl" class="w-full btn-save"
                                                     x-bind:disabled="saving"
                                                     x-on:click="saving=true; const r=$el.closest('[data-scoring-key=tb-{{ $result->id }}]'); const d={}; (r?.querySelectorAll('input[data-cat-j]')||[]).forEach(i=>{if(!d[i.dataset.catJ])d[i.dataset.catJ]={};d[i.dataset.catJ][i.dataset.catId]=i.value;}); $wire.saveTiebreakerScores({{ $result->id }},d).then(()=>open=false).finally(()=>saving=false)">
                                                     <span x-show="saving" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                                                     Save scores
                                                 </x-filament::button>
                                             @else
-                                                <x-filament::button color="success" class="w-full"
+                                                <x-filament::button color="success" size="xl" class="w-full btn-save"
                                                     x-bind:disabled="saving"
                                                     x-on:click="saving=true; $wire.saveTiebreakerScores({{ $result->id }}, tbJ).then(()=>open=false).finally(()=>saving=false)">
                                                     <span x-show="saving" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
@@ -344,14 +344,14 @@
                                                         wire:click="clearTiebreakerScore({{ $result->id }})">Undo</x-filament::button>
                                                 @else
                                                     @if ($hasCategories)
-                                                        <x-filament::button size="xs" color="success"
+                                                        <x-filament::button color="success" size="lg" class="btn-save px-6"
                                                             x-bind:disabled="saving"
                                                             x-on:click="saving=true; const r=$el.closest('tbody'); const d={}; (r?.querySelectorAll('input[data-cat-j]')||[]).forEach(i=>{if(!d[i.dataset.catJ])d[i.dataset.catJ]={};d[i.dataset.catJ][i.dataset.catId]=i.value;}); $wire.saveTiebreakerScores({{ $result->id }},d).finally(()=>saving=false)">
                                                             <span x-show="saving" class="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                                                             Save
                                                         </x-filament::button>
                                                     @else
-                                                        <x-filament::button size="xs" color="success"
+                                                        <x-filament::button color="success" size="lg" class="btn-save px-6"
                                                             x-bind:disabled="saving"
                                                             x-on:click="saving=true; $wire.saveTiebreakerScores({{ $result->id }}, tbJ).finally(()=>saving=false)">
                                                             <span x-show="saving" class="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
@@ -572,7 +572,7 @@
                                         @endif
                                     @endfor
                                 </select>
-                                <x-filament::button size="xs" color="warning"
+                                <x-filament::button color="success" size="lg" class="btn-save px-6"
                                     wire:click="headJudgeSavePlacement({{ $row->result->id }})">
                                     Save
                                 </x-filament::button>

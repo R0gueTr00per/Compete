@@ -473,6 +473,8 @@ class ScoringPanel extends Component
             $result->refresh();
             $this->dispatch('dq-applied', resultId: $resultId);
         }
+
+        $this->dispatch('penalties-changed', divisionId: $this->division_id);
     }
 
     // ─── Private helpers ─────────────────────────────────────────────────────

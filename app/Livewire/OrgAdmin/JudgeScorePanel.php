@@ -586,8 +586,30 @@ class JudgeScorePanel extends Component
 
     public function undoPenalty(int $resultId, ?int $matchId = null): void
     {
-        $this->dispatch('undo-penalty', resultId: $resultId, matchId: $matchId);
+        $result = $this->findResult($resultId);
+        if (! $result) return;
+
+        $match = $matchId ? \App\Models\RoundRobinMatch::find($matchId) : null;
+
+        ['removed' => $removed] = app(ScoringService::class)->undoLastPenalty($result, $match);
+
+        if (! $removed) return;
+
+        Notification::make()->title('Penalty undone.')->success()->send();
+
+        // A reversed DQ or forfeit leaves a competitor without a score open for scoring again
+        $result->refresh();
+        if ($result->total_score === null && ! $result->disqualified && ! $result->forfeited) {
+            $this->savedResultIds = array_values(array_diff($this->savedResultIds, [$resultId]));
+        }
+
+        unset($this->allPenalties, $this->competitorRows);
+        $this->dispatch('scores-saved', divisionId: $this->division_id);
     }
+
+    // Penalties are saved by the parent panel; receiving this redraws the panel
+    #[On('penalties-changed')]
+    public function onPenaltiesChanged(int $divisionId): void {}
 
     // ─── DQ applied listener ─────────────────────────────────────────────────
 

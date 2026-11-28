@@ -20,6 +20,25 @@
         };
         $dqViaPenalties   = in_array('dq', $enabledPenalties);
         $highLowDrop      = $div->competitionEvent->high_low_drop ?? false;
+
+        // Row highlighting: flagged, done or still open; the first open row starts as current
+        $stateOf = function ($result) use ($method, $targetScore, $isReadOnly) {
+            if ($result->disqualified || $result->forfeited) return 'flagged';
+            if ($isReadOnly) return 'done';
+            $done = match (true) {
+                in_array($method, ['judges_total', 'judges_average']) => in_array($result->id, $this->savedResultIds),
+                $method === 'win_loss'                                => $result->win_loss !== null,
+                $method === 'first_to_n'                              => $targetScore !== null && (int) $result->total_score >= $targetScore,
+                default                                               => false,
+            };
+            return $done ? 'done' : 'open';
+        };
+        $nextId   = $rows->first(fn ($r) => $stateOf($r->result) === 'open')?->result->id;
+        $rowClass = fn ($result) => match ($stateOf($result)) {
+            'flagged' => 'row-flagged',
+            'done'    => 'row-done',
+            default   => 'row-waiting row-open' . ($result->id === $nextId ? ' is-next' : ''),
+        };
     @endphp
 
     @php
@@ -61,7 +80,7 @@
     @else
 
     {{-- Mobile: one card per competitor --}}
-    <div class="sm:hidden space-y-2">
+    <div class="score-set sm:hidden space-y-2.5" x-data="{ picked: null }">
         @foreach ($rows as $row)
             @php
                 $result           = $row->result;
@@ -100,7 +119,9 @@
             <div wire:key="mobile-row-{{ $result->id }}"
                  data-scoring-key="row-{{ $result->id }}"
                  x-data="{ open: false, saving: false }"
-                 class="rounded-lg border {{ $result->disqualified ? 'opacity-60' : '' }} border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+                 tabindex="-1"
+                 x-on:pointerdown="picked = {{ $result->id }}" x-on:focusin="picked = {{ $result->id }}" :class="{ 'is-picked': picked === {{ $result->id }} }"
+                 class="row-box rounded-lg {{ $rowClass($result) }} {{ $result->disqualified ? 'opacity-70' : '' }}">
 
                 {{-- Card header --}}
                 <div class="px-3 py-3">
@@ -109,7 +130,7 @@
                         <div class="flex items-center gap-1 font-medium text-sm text-gray-900 dark:text-white">
                             <span class="truncate min-w-0">{{ $row->name }}</span>
                             @if ($result->disqualified || $result->forfeited)
-                                <span class="shrink-0 text-xs text-danger-600">{{ $result->forfeited ? '[Forfeit]' : '[DQ]' }}</span>
+                                <span class="shrink-0 rounded bg-danger-600 px-1.5 py-0.5 text-xs font-bold text-white">{{ $result->forfeited ? 'Forfeit' : 'DQ' }}</span>
                             @endif
                             @if (! $isReadOnly || $result->note)
                                 <button type="button"
@@ -132,7 +153,7 @@
                                             ? ($hasCategories ? rtrim(rtrim(number_format((float) $result->total_score, 3), '0'), '.') : number_format((float) $result->total_score, 1))
                                             : '—';
                                     @endphp
-                                    Total: <strong>{{ $mobileTotal }}</strong>
+                                    Total: <strong class="text-xl tabular-nums text-gray-900 dark:text-white">{{ $mobileTotal }}</strong>
                                     · <span class="text-success-600 dark:text-success-400">Saved</span>
                                 @else
                                     <span class="text-gray-400 dark:text-gray-500">Not yet saved</span>
@@ -154,14 +175,9 @@
                                 $oncePenalties = array_filter($enabledPenalties, fn ($t) => ! in_array($t, ['deduction', 'opponent_point']));
                             @endphp
                             @if (! $isReadOnly && ! $isSaved && ! empty($oncePenalties))
-                                <div class="mt-1 flex flex-wrap gap-1">
-                                    @foreach ($oncePenalties as $pType)
-                                        <button type="button"
-                                            wire:click="openPenaltyModal({{ $result->id }}, '{{ $pType }}')"
-                                            class="px-2 py-1 rounded text-xs font-medium border border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400 active:scale-95 transition-transform">
-                                            {{ $this->getPenaltyLabel($pType) }}
-                                        </button>
-                                    @endforeach
+                                <div class="mt-1 flex">
+                                    <x-penalty-menu :result-id="$result->id"
+                                        :penalties="collect($oncePenalties)->mapWithKeys(fn ($t) => [$t => $this->getPenaltyLabel($t)])" />
                                 </div>
                             @endif
                             @if (! empty($penaltyLog))
@@ -208,22 +224,22 @@
                                         wire:click="saveWinLoss({{ $result->id }}, 'draw')"
                                         wire:loading.attr="disabled" wire:target="saveWinLoss({{ $result->id }}, 'draw')">D</x-filament::button>
                                     @if (! $dqViaPenalties)
-                                        <x-filament::button size="xs"
-                                            color="{{ $result->disqualified ? 'gray' : 'danger' }}"
+                                        <button type="button"
+                                            class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                             wire:click="toggleDisqualify({{ $result->id }})">
                                             {{ $result->disqualified ? 'Un-DQ' : 'DQ' }}
-                                        </x-filament::button>
+                                        </button>
                                     @endif
                                 </div>
                             @elseif (in_array($method, ['first_to_n', 'timed_points']))
                                 @php $ftnSaved = $result->total_score !== null; @endphp
                                 <div class="flex items-center gap-1">
                                     @if (! $dqViaPenalties)
-                                        <x-filament::button size="xs"
-                                            color="{{ $result->disqualified ? 'gray' : 'danger' }}"
+                                        <button type="button"
+                                            class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                             wire:click="toggleDisqualify({{ $result->id }})">
                                             {{ $result->disqualified ? 'Un-DQ' : 'DQ' }}
-                                        </x-filament::button>
+                                        </button>
                                     @endif
                                     <button x-on:click="open = !open"
                                         class="flex items-center gap-1.5 rounded-lg px-3 py-2 text-base font-medium {{ $ftnSaved ? 'bg-success-50 text-success-700 dark:bg-success-900/30 dark:text-success-400' : 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' }}">
@@ -257,7 +273,7 @@
                             @foreach ($oncePenalties as $pType)
                                 <button type="button"
                                     wire:click="openPenaltyModal({{ $result->id }}, '{{ $pType }}')"
-                                    class="px-2 py-1 rounded text-xs font-medium border {{ in_array($pType, ['dq','forfeit']) ? 'border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400' : 'border-warning-300 dark:border-warning-700 bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-400' }} active:scale-95 transition-transform">
+                                    class="px-2 py-1 rounded text-xs font-medium penalty-btn {{ in_array($pType, ['dq', 'forfeit']) ? 'is-severe' : 'is-warn' }} active:scale-95 transition-transform">
                                     @if ($pType === 'warn' && $warnCount > 0)Warn {{ $warnCount }}@else{{ $this->getPenaltyLabel($pType) }}@endif
                                 </button>
                             @endforeach
@@ -361,7 +377,7 @@
                                     wire:click="undoJudgeScores({{ $result->id }})"
                                     :disabled="$inTiebreakerFlow">Undo</x-filament::button>
                             @else
-                                <x-filament::button color="success" class="flex-1"
+                                <x-filament::button color="success" size="xl" class="flex-1 btn-save w-full"
                                     x-bind:disabled="saving"
                                     x-on:click="saving=true; const d={}; ($el.closest('[data-scoring-key=row-{{ $result->id }}]')?.querySelectorAll('input[data-cat-j]')||[]).forEach(i=>{if(!d[i.dataset.catJ])d[i.dataset.catJ]={};d[i.dataset.catJ][i.dataset.catId]=i.value;}); $wire.saveJudgeScores({{ $result->id }},d).then(()=>open=false).finally(()=>saving=false)">
                                     <span x-show="saving" class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
@@ -425,8 +441,8 @@
     </div>
 
     {{-- Desktop: original table --}}
-    <div class="hidden sm:block overflow-x-auto">
-        <table class="w-full text-base">
+    <div class="score-set hidden sm:block overflow-x-auto" x-data="{ picked: null }">
+        <table class="score-table w-full text-base">
             <thead class="bg-gray-50 dark:bg-gray-800/60">
                 <tr class="border-b border-gray-200 dark:border-gray-700 text-left text-xs font-medium text-gray-500 uppercase tracking-wide">
                     <th class="pb-2 pr-4">Competitor</th>
@@ -454,13 +470,15 @@
                 @endphp
                 <tbody wire:key="dtrow-{{ $result->id }}"
                     data-scoring-key="row-{{ $result->id }}"
-                    class="border-b border-gray-100 dark:border-gray-800 last:border-b-0 border-l-4 {{ $isSaved ? 'border-l-success-400 dark:border-l-success-500' : 'border-l-blue-400 dark:border-l-blue-500' }}">
+                    tabindex="-1"
+                    x-on:pointerdown="picked = {{ $result->id }}" x-on:focusin="picked = {{ $result->id }}" :class="{ 'is-picked': picked === {{ $result->id }} }"
+                    class="{{ $rowClass($result) }}">
                 <tr class="{{ $result->disqualified ? 'opacity-50' : '' }}">
                     <td class="py-2 pr-4 pl-3">
                         <div class="flex items-center gap-1 font-medium text-gray-900 dark:text-white">
                             <span class="truncate min-w-0">{{ $row->name }}</span>
                             @if ($result->disqualified || $result->forfeited)
-                                <span class="shrink-0 text-xs text-danger-600">{{ $result->forfeited ? '[Forfeit]' : '[DQ]' }}</span>
+                                <span class="shrink-0 rounded bg-danger-600 px-1.5 py-0.5 text-xs font-bold text-white">{{ $result->forfeited ? 'Forfeit' : 'DQ' }}</span>
                             @endif
                             @if (! $isReadOnly || $result->note)
                                 <button type="button"
@@ -481,14 +499,9 @@
                                 $dtOncePenalties = array_filter($enabledPenalties, fn ($t) => ! in_array($t, ['deduction', 'opponent_point']));
                             @endphp
                             @if (! $isReadOnly && ! $isSaved && ! empty($dtOncePenalties))
-                                <div class="mt-1 flex flex-wrap gap-1 items-center">
-                                    @foreach ($dtOncePenalties as $pType)
-                                        <button type="button"
-                                            wire:click="openPenaltyModal({{ $result->id }}, '{{ $pType }}')"
-                                            class="px-1.5 py-0.5 rounded text-xs font-medium border border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400 active:scale-95 transition-transform">
-                                            {{ $this->getPenaltyLabel($pType) }}
-                                        </button>
-                                    @endforeach
+                                <div class="mt-1 flex">
+                                    <x-penalty-menu :result-id="$result->id"
+                                        :penalties="collect($dtOncePenalties)->mapWithKeys(fn ($t) => [$t => $this->getPenaltyLabel($t)])" />
                                 </div>
                             @endif
                             @if (! empty($dtPenaltyLog))
@@ -588,7 +601,7 @@
                             </td>
                         @endfor
                         <td class="py-2 pr-4">
-                            <span class="font-semibold">
+                            <span class="text-xl font-bold tabular-nums">
                                 @if ($isSaved && $result->total_score !== null)
                                     {{ $hasCategories ? rtrim(rtrim(number_format((float) $result->total_score, 3), '0'), '.') : number_format((float) $result->total_score, 1) }}
                                 @else
@@ -706,7 +719,7 @@
                                     @foreach ($dtOncePenalties as $pType)
                                         <button type="button"
                                             wire:click="openPenaltyModal({{ $result->id }}, '{{ $pType }}')"
-                                            class="px-1.5 py-0.5 rounded text-xs font-medium border {{ in_array($pType, ['dq','forfeit']) ? 'border-danger-300 dark:border-danger-700 bg-danger-50 dark:bg-danger-900/20 text-danger-700 dark:text-danger-400' : 'border-warning-300 dark:border-warning-700 bg-warning-50 dark:bg-warning-900/20 text-warning-700 dark:text-warning-400' }} active:scale-95 transition-transform">
+                                            class="px-1.5 py-0.5 rounded text-xs font-medium penalty-btn {{ in_array($pType, ['dq', 'forfeit']) ? 'is-severe' : 'is-warn' }} active:scale-95 transition-transform">
                                             @if ($pType === 'warn' && $dtWarnCount > 0)Warn {{ $dtWarnCount }}@else{{ $this->getPenaltyLabel($pType) }}@endif
                                         </button>
                                     @endforeach
@@ -718,22 +731,22 @@
                                     @endif
                                 @endif
                                 @if (! $dqViaPenalties && ! in_array($method, ['judges_total', 'judges_average']))
-                                    <x-filament::button size="xs"
-                                        color="{{ $result->disqualified ? 'gray' : 'danger' }}"
+                                    <button type="button"
+                                        class="penalty-btn is-severe rounded px-2 py-1 text-xs font-medium active:scale-95 transition-transform"
                                         wire:click="toggleDisqualify({{ $result->id }})">
                                         {{ $result->disqualified ? 'Un-DQ' : 'DQ' }}
-                                    </x-filament::button>
+                                    </button>
                                 @endif
                                 @if (in_array($method, ['judges_total', 'judges_average']))
                                     @if ($isSaved)
-                                        <span class="text-xs font-medium text-success-600 dark:text-success-400">Saved</span>
+                                        <span class="text-xs font-bold text-success-700 dark:text-success-300">&#10003; Saved</span>
                                         <x-filament::button size="xs" color="gray"
                                             wire:click="undoJudgeScores({{ $result->id }})"
                                             :disabled="$inTiebreakerFlow">
                                             Undo
                                         </x-filament::button>
                                     @else
-                                        <x-filament::button size="xs" color="success"
+                                        <x-filament::button color="success" size="lg" class="btn-save px-6"
                                             x-bind:disabled="saving"
                                             x-on:click="saving=true; const d={}; ($el.closest('[data-scoring-key=row-{{ $result->id }}]')?.querySelectorAll('input[data-cat-j]')||[]).forEach(i=>{if(!d[i.dataset.catJ])d[i.dataset.catJ]={};d[i.dataset.catJ][i.dataset.catId]=i.value;}); $wire.saveJudgeScores({{ $result->id }},d).finally(()=>saving=false)">
                                             <span x-show="saving" class="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>

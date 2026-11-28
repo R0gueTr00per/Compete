@@ -175,6 +175,10 @@ class TiebreakerPanel extends Component
         Notification::make()->title($label)->warning()->send();
     }
 
+    // Penalties are saved by the parent panel; receiving this redraws the panel
+    #[On('penalties-changed')]
+    public function onPenaltiesChanged(int $divisionId): void {}
+
     #[On('scores-saved')]
     public function onScoresSaved(int $divisionId): void
     {

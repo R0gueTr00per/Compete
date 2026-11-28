@@ -190,7 +190,7 @@
         [data-id]                  { touch-action: manipulation; }
 
         .officials-col-bg          { background-color: #f9fafb; }
-        .dark .officials-col-bg    { background-color: rgba(39,39,42,0.5); }
+        .dark .officials-col-bg    { background-color: rgba(29,34,42,0.5); }
 
         .sortable-ghost { opacity: 0.4; }
         .sortable-drag  { opacity: 0.9; transform: rotate(2deg); }

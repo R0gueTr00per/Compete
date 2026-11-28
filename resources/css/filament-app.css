@@ -116,8 +116,8 @@
 .stage-current       { background: var(--primary-700); color: #fff; }
 .stage-done          { background: #e2e8f0; color: #334155; }
 .stage-future        { background: #f4f4f5; color: #5b6472; }
-.dark .stage-done    { background: #34343a; color: #d4d4d8; }
-.dark .stage-future  { background: #232327; color: #9d9da8; }
+.dark .stage-done    { background: #323b47; color: #e3e7ed; }
+.dark .stage-future  { background: #232a33; color: #919bab; }
 
 /* Primary "next step" button: solid colour with readable text */
 .btn-spotlight .fi-btn       { background-color: var(--primary-700) !important; color: #fff !important; }
@@ -131,8 +131,112 @@
 
 /* ── Sidebar readability ── */
 .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn > .fi-icon { color: #5d6575; }
-.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn > .fi-icon { color: #a8a8b2; }
+.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn > .fi-icon { color: #b8c0cc; }
 .fi-sidebar-nav-groups > .fi-sidebar-group + .fi-sidebar-group { border-top: 1px solid var(--app-card-border); padding-top: 0.75rem; }
+
+/* ── Row states: scoring list, competitor rows and bracket matches ── */
+.row-waiting { --row-bg: #fff;    --row-line: #cdd3dd; --row-bar: #98a2b3; --row-w: 1px; }
+.row-flagged { --row-bg: #fff;    --row-line: #cdd3dd; --row-bar: #dc2626; --row-w: 1px; }
+.row-done    { --row-bg: #dcfce7; --row-line: #16a34a; --row-bar: #15803d; --row-w: 1px; }
+.row-current { --row-bg: #dbeafe; --row-line: #2563eb; --row-bar: #2563eb; --row-w: 2px; }
+.dark .row-waiting { --row-bg: #1d222a; --row-line: #3a4350; --row-bar: #919bab; }
+.dark .row-flagged { --row-bg: #1d222a; --row-line: #3a4350; --row-bar: #dc2626; }
+.dark .row-done    { --row-bg: #11341f; --row-line: #22c55e; --row-bar: #22c55e; }
+.dark .row-current { --row-bg: #16304f; --row-line: #3b82f6; --row-bar: #3b82f6; }
+
+/* The current row is the last one tapped; until then, or once it is finished, the first unfinished one (.is-next) */
+.score-set .row-open.is-picked,
+.score-set:not(:has(.row-open.is-picked)) .row-open.is-next { --row-bg: #dbeafe; --row-line: #2563eb; --row-bar: #2563eb; --row-w: 2px; }
+.dark .score-set .row-open.is-picked,
+.dark .score-set:not(:has(.row-open.is-picked)) .row-open.is-next { --row-bg: #16304f; --row-line: #3b82f6; --row-bar: #3b82f6; }
+.score-set [tabindex="-1"]:focus { outline: none; }
+
+/* A row drawn as one box */
+.row-box {
+    background: var(--row-bg) !important;
+    border: var(--row-w) solid var(--row-line) !important;
+    border-left: 4px solid var(--row-bar) !important;
+}
+.row-box.row-current,
+.score-set .row-box.row-open.is-picked,
+.score-set:not(:has(.row-open.is-picked)) .row-box.row-open.is-next { box-shadow: 0 0 16px 1px rgb(59 130 246 / 0.35); }
+
+/* A row drawn as a group of table rows, one block per competitor */
+.score-table { border-collapse: separate; border-spacing: 0; }
+.score-table tbody::before { content: ""; display: table-row; height: 10px; }
+.score-table tbody td { background: var(--row-bg); }
+.score-table tbody tr:first-of-type td { border-top: var(--row-w) solid var(--row-line); }
+.score-table tbody tr:last-of-type td { border-bottom: var(--row-w) solid var(--row-line); }
+.score-table tbody td:first-child { border-left: 4px solid var(--row-bar); }
+.score-table tbody td:last-child { border-right: var(--row-w) solid var(--row-line); padding-right: 0.5rem; }
+.score-table tbody tr:first-of-type td:first-child { border-top-left-radius: 10px; }
+.score-table tbody tr:first-of-type td:last-child { border-top-right-radius: 10px; }
+.score-table tbody tr:last-of-type td:first-child { border-bottom-left-radius: 10px; }
+.score-table tbody tr:last-of-type td:last-child { border-bottom-right-radius: 10px; }
+
+/* ── Penalty buttons: quiet until used ── */
+.penalty-btn { border: 1px solid #cdd3dd; background: transparent; color: #3a4350; }
+.dark .penalty-btn { border-color: #4a5565; color: #b8c0cc; }
+.penalty-btn.is-warn { color: #92400e; }
+.penalty-btn.is-severe { color: #991b1b; }
+.dark .penalty-btn.is-warn { color: #fcd34d; }
+.dark .penalty-btn.is-severe { color: #fca5a5; }
+.penalty-btn.is-warn:active { background: #f59e0b; border-color: #f59e0b; color: #1c1303; }
+.penalty-btn.is-severe:active { background: #dc2626; border-color: #dc2626; color: #fff; }
+@media (hover: hover) {
+    .penalty-btn.is-warn:hover { background: #f59e0b; border-color: #f59e0b; color: #1c1303; }
+    .penalty-btn.is-severe:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+}
+/* Panel styles force one text colour in dropdowns, so restate these */
+.fi-dropdown-panel .penalty-item-severe, .fi-dropdown-panel .penalty-item-severe * { color: #b91c1c !important; }
+.dark .fi-dropdown-panel .penalty-item-severe, .dark .fi-dropdown-panel .penalty-item-severe * { color: #fca5a5 !important; }
+.fi-dropdown-panel .penalty-item-warn, .fi-dropdown-panel .penalty-item-warn * { color: #92400e !important; }
+.dark .fi-dropdown-panel .penalty-item-warn, .dark .fi-dropdown-panel .penalty-item-warn * { color: #fcd34d !important; }
+
+/* ── Sudden death: draw the eye to the Win buttons ── */
+@keyframes win-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.8); transform: scale(1); }
+    50%      { box-shadow: 0 0 0 8px rgb(34 197 94 / 0);  transform: scale(1.12); }
+}
+.win-pulse .fi-btn { animation: win-pulse 1s ease-in-out infinite; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+    .win-pulse .fi-btn { animation: none; box-shadow: 0 0 0 3px rgb(34 197 94 / 0.8); }
+}
+
+/* ── Large bracket scores on tablets and desktops ──
+   The slot keeps its original height, so nothing moves; the digits grow upwards
+   over the line above. Taps pass through them. */
+@media (min-width: 768px) {
+    .score-slot { position: relative; height: 1em; }
+    .score-digits {
+        position: absolute; bottom: 0; z-index: 10; pointer-events: none; white-space: nowrap;
+        font-size: clamp(2.75rem, 5vw, 4rem); line-height: 0.85; font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 6px var(--row-bg), 0 0 12px var(--row-bg);
+    }
+    /* The separator grows with the digits and sits level with their middle.
+       It is drawn over the original dash, so the spacing between columns is unchanged. */
+    .score-sep { position: relative; color: transparent !important; --score-size: clamp(2.75rem, 5vw, 4rem); }
+    .score-sep.has-timer { --score-size: clamp(5rem, 10vw, 7.5rem); }
+    .score-sep::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none;
+        width: 1.5rem; height: calc(var(--score-size) * 0.09); border-radius: 9999px; background: #98a2b3;
+        /* digit middle, less half the bar and the 2px the dash box sits above the score slot */
+        bottom: calc(var(--score-size) * 0.375 - 2px);
+    }
+    /* A timer bar gives more room above */
+    .score-slot.has-timer .score-digits { font-size: clamp(5rem, 10vw, 7.5rem); }
+    /* Each score sits on its own side of the centre */
+    .items-end > .score-slot .score-digits { right: 0; }
+    .items-start > .score-slot .score-digits { left: 0; }
+    /* Winner glow follows the digits, not the empty slot */
+    .score-slot.winner-halo { animation: none; }
+    .score-slot.winner-halo .score-digits { animation: winner-halo 0.55s ease-out 3; border-radius: 0.5rem; }
+}
+
+/* ── Save: the main action while scoring a match ── */
+.fi-btn.btn-save       { background-color: #15803d !important; color: #fff !important; font-weight: 700; box-shadow: 0 0 14px 0 rgb(34 197 94 / 0.55); }
+.fi-btn.btn-save:hover { background-color: #166534 !important; }
+.fi-btn.btn-save .fi-icon { color: #fff !important; }
 
 /* ── Progress bar count-up ── */
 @keyframes progress-enter {
@@ -142,7 +246,7 @@
 
 /* ── Competition panel headers ── */
 /* bg-primary-50 opacity modifiers don't work with OKLCH vars; direct CSS for dark mode */
-.dark .comp-panel-hdr { background-color: rgb(63 63 70); } /* zinc-700 */
+.dark .comp-panel-hdr { background-color: rgb(39 46 56); } /* steel-800 */
 
 /* ── Chevron status tracker (org-admin dashboard) ── */
 @keyframes chevron-pulse {

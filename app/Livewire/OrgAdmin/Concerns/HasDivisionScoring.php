@@ -233,10 +233,11 @@ trait HasDivisionScoring
                     default => "{$warnCount}th",
                 };
                 $log[] = ['id' => $penalty->id, 'label' => "{$ordinal} warning" . ($penalty->reason ? " — {$penalty->reason}" : '')];
-            } elseif ($penalty->type === 'dq') {
-                $log[] = ['id' => $penalty->id, 'label' => 'DQ' . ($penalty->reason ? " — {$penalty->reason}" : '')];
-            } elseif ($penalty->type === 'forfeit') {
-                $log[] = ['id' => $penalty->id, 'label' => 'Forfeit' . ($penalty->reason ? " — {$penalty->reason}" : '')];
+            } elseif (in_array($penalty->type, ['dq', 'forfeit'])) {
+                // The badge by the name already says DQ or Forfeit, so only a reason adds anything
+                if ($penalty->reason) {
+                    $log[] = ['id' => $penalty->id, 'label' => $penalty->reason];
+                }
             } elseif ($penalty->type === 'deduction') {
                 $log[] = ['id' => $penalty->id, 'label' => '-1 deduction'];
             } elseif ($penalty->type === 'opponent_point') {

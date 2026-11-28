@@ -133,18 +133,13 @@
                 @php
                     $div        = $item->division;
                     $inProgress = $item->scoring_started && $div->status !== 'complete';
-                    $rowAccent  = $div->status === 'complete' ? 'accent-green' : ($inProgress ? 'accent-amber' : 'accent-gray');
-                    $rowClass   = $div->status === 'complete'
-                        ? 'bg-green-100 border-green-500 dark:bg-green-800/40 dark:border-green-500'
-                        : ($inProgress
-                            ? 'bg-amber-100 border-amber-500 dark:bg-amber-800/40 dark:border-amber-500'
-                            : 'bg-white border-gray-200 shadow-sm dark:bg-gray-900 dark:border-gray-700');
+                    $rowClass   = 'row-box ' . ($div->status === 'complete' ? 'row-done' : ($inProgress ? 'row-current' : 'row-waiting'));
                     // Secondary text needs more contrast on the coloured fills
                     $subClass   = $div->status === 'complete' || $inProgress ? 'text-gray-700 dark:text-gray-200' : 'text-gray-500 dark:text-gray-400';
                     $textClass  = $div->status === 'complete'
-                        ? 'text-green-900 dark:text-green-200'
+                        ? 'text-green-900 dark:text-white'
                         : ($inProgress
-                            ? 'text-amber-900 dark:text-amber-200'
+                            ? 'text-blue-900 dark:text-white'
                             : 'text-gray-900 dark:text-white');
                 @endphp
                 <div
@@ -155,9 +150,8 @@
                     @mouseup="setTimeout(() => tapped = false, 300)"
                     @mouseleave="tapped = false"
                     :class="tapped ? 'ring-2 ring-primary-400 dark:ring-primary-500 opacity-75' : ''"
-                    class="relative flex items-center justify-between gap-3 rounded-lg border border-l-4 px-4 py-3 cursor-pointer
-                        {{ $rowClass }} {{ $rowAccent }}
-                        hover:border-primary-300 dark:hover:border-primary-600
+                    class="relative flex items-center justify-between gap-3 rounded-lg px-4 py-3 cursor-pointer hover:brightness-110
+                        {{ $rowClass }}
                         {{ $this->highlight_division === $div->id ? 'scoring-row-return' : '' }}"
                     @if ($this->highlight_division === $div->id)
                         x-init="$nextTick(() => { $el.scrollIntoView({ behavior: 'instant', block: 'center' }); setTimeout(() => { const u = new URL(location.href); u.searchParams.delete('highlight_division'); history.replaceState({}, '', u); }, 2500); })"
@@ -225,7 +219,7 @@
                                     <span><span class="hidden sm:inline">&middot; </span>{{ $item->competitors_count }} competing</span>
                                 @endif
                                 @if ($inProgress && $item->division->scoring_count > 0)
-                                    <span class="font-semibold text-amber-800 dark:text-amber-300"><span class="hidden sm:inline">&middot; </span>{{ $item->division->scoring_count }}/{{ $item->competitors_count }} scored</span>
+                                    <span class="font-semibold text-blue-800 dark:text-blue-200"><span class="hidden sm:inline">&middot; </span>{{ $item->division->scoring_count }}/{{ $item->competitors_count }} scored</span>
                                 @endif
                             </span>
                         @endif
@@ -249,7 +243,7 @@
                         @elseif ($item->locked_by_other)
                             <x-heroicon-m-lock-closed class="w-4 h-4 text-amber-500 dark:text-amber-400" title="{{ $item->locked_by_other }} is scoring" />
                         @elseif ($inProgress)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-300 text-amber-950 dark:bg-amber-400 dark:text-amber-950">In progress</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-600 text-white">In progress</span>
                         @else
                             <x-heroicon-m-chevron-right wire:loading.remove wire:target="navigateToDivision({{ $div->id }})" class="w-4 h-4 text-gray-400" />
                             <svg wire:loading wire:target="navigateToDivision({{ $div->id }})" class="animate-spin w-4 h-4 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
